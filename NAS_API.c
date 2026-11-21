@@ -329,20 +329,19 @@ char* add_prefix(char* message) {
  * -2 if error occured during prefix recieve, -3 if error occured during conversion.
  */
 int recv_convert_prefix(int sockD, unsigned long long* prefix) {
-    char* prefix_buffer = (char*)malloc(sizeof(char) * 17);
-    
+    //char* prefix_buffer = (char*)malloc(sizeof(char) * 17);
+    char prefix_buffer[17];
+
     size_t bytes_recieved = 0;
     while(bytes_recieved < 16) {
         ssize_t n = recv(sockD, prefix_buffer + bytes_recieved, 16 - bytes_recieved, 0);
 
         if(n == 0) {
             fprintf(stderr, "Function recv_convert_prefix; Server closed connection.\n");
-            free(prefix_buffer);
             return -1;
         }
         else if(n < 0) {
             fprintf(stderr, "Function recv_convert_prefix; Error occured during prefix recv.\n");
-            free(prefix_buffer);
             return -2;
         }
 
@@ -353,7 +352,6 @@ int recv_convert_prefix(int sockD, unsigned long long* prefix) {
     *(prefix_buffer + 16) = '\0';
 
     int conversion_status = convert(prefix, prefix_buffer);
-    free(prefix_buffer);
     if(conversion_status == -1) {
         fprintf(stderr, "Function recv_convert_prefix; Prefix was not a number.\n");
         return -3;

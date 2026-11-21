@@ -219,7 +219,7 @@ int main(int argc, char **argv) {
         printf("Sessions dropped.\n");
     }
     printf("http server shutting down.\n");
-
+    return 0;
 }
 
 

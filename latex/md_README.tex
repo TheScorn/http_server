@@ -1,0 +1,45 @@
+\chapter{http\+\_\+server}
+\hypertarget{md_README}{}\label{md_README}\index{http\_server@{http\_server}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+Repository for http server
+
+Repo na część servera odpowiedzialną za http
+
+Przebudowa do praw admina. Nowe założenia do stron. Strony są albo ogólnodostępne(main, login) albo dostępne po zalogowaniu i mają treść dobraną do użytkownika (NAS). Specjalną kategeorią są strony dla admina (Status -\/ testowa póki co). Tam użytkownik musi mieć flagę elevated.
+
+TODO\+: Podział handlera na osobne moduły.
+
+Usuwamy dobieranie typów połączeń -\/ można się pozbyć drugiego ifa w handlerze. Próbujemy znaleźć tyle ile się da w regexie tak żeby nie używać go kilka razy -\/ szczególnie w get
+
+Dodajemy 411 Length Required do Obsługi NAS PUT
+
+Dodajemy podział na błąd o braku tokena w bazie i na brak info o logowaniu do NAS (nie każdy użytkownik serwera http musi mieć konto w NASie)
+
+Poprawki\+:
+\begin{DoxyEnumerate}
+\item Komunikat o błędnym logowaniu wyświetlany na stronie
+\item Poprawki w regexach z POST tak żeby były bardziej konkretne.
+\item Czasowe usuwanie starych tokenów. Ważne jeśli serwer miałby dłużej działać nierestartowany.
+\item W przypadku braku połączenia z NAS (error in connect) trzeba wysłaś jakieś info na stronę
+\item Każdy error serwera NAS powinien być wyświetlany na stronie. Szczególnie errory wysyłane dosłownie przez NAS do http
+\item Automatyczne przełączanie na stronę na którą użytkownik chciał wejść po zalogowaniu
+\item Wysyłanie daty w odpowiedzi od serwa (Nie wszędzie jest a szkoda) SPRAWDZIĆ GDZIE BRAKUJE I DODAĆ
+\item Graficzne zaznaczenie na stronie loginu po nieudanym logowaniu.
+\item Czemu czasem psuje się LIST. Jeśli folder jest pusty trzeba lepiej obsłużyć ten null.
+\item Czasem nie wstawia się w ścieżkę "{}/"{}. Sprawdzić czemu -\/ sprawdzić kolejność zmieniania ścieżki (może jakaś ścieżka tymczasowa i przeniesienie zmiany ścieżki na start) (może da się jakoś blokować ścieżkę w stylu mutexów).
+\item Czyszczenie malloców i free w login i logout
+\item Czy na początku HTTP GET kopiowanie buffora do page\+\_\+buffer jest potrzebne??
+\item zabijanie procesów fetch na stronie.
+\item Szyfrowana baza danych
+\item Szyfrowane połączenie z NAS by TLS
+\item Ukrywane guziki stron administracyjnych dla zwykłych użytkowników
+\end{DoxyEnumerate}
+
+Podstrona statusowa\+:
+
+Testy\+:
+\begin{DoxyEnumerate}
+\item Testy jednostkowe dla prostych funkcji a) build\+\_\+http\+\_\+response b) helper\+\_\+functions
+\item Testy działającego serwera Jak zbudować sensowną procedurę testowania?? 
+\end{DoxyEnumerate}

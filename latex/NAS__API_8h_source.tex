@@ -1,0 +1,66 @@
+\doxysection{NAS\+\_\+\+API.\+h}
+\hypertarget{NAS__API_8h_source}{}\label{NAS__API_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//Basic\ and\ complex\ NAS\ communication\ functions}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ NAS\_API}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ NAS\_API}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{enum}\ Filetypes\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ FILET,\ DIRT,\ LINKT}
+\DoxyCodeLine{00011\ \};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keywordtype}{int}\ send\_ACCEPT(\textcolor{keywordtype}{int}\ sockD);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{int}\ send\_REFUSE(\textcolor{keywordtype}{int}\ sockD);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keywordtype}{int}\ send\_ACK(\textcolor{keywordtype}{int}\ sockD);}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keywordtype}{int}\ send\_TEST(\textcolor{keywordtype}{int}\ sockD);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{int}\ TEST\_routine(\textcolor{keywordtype}{int}\ sockD);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{int}\ send\_LOGINTEST(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{int}\ LOGINTEST\_routine(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{int}\ send\_LIST(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keywordtype}{int}\ LIST\_routine(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{char}**\ list\_buffer);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{int}\ LIST\_to\_json(\textcolor{keywordtype}{char}*\ list\_buffer,\ \textcolor{keywordtype}{char}**\ list\_json);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{int}\ send\_GET(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{int}\ send\_PUT(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keywordtype}{int}\ pre\_PUT\_routine(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ filename,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ filesize,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ mtime,\ \textcolor{keywordtype}{char}**\ response);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{int}\ send\_DEL(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{bool}\ force\_flag);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{int}\ DEL\_routine(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{char}**\ response);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keywordtype}{int}\ send\_MKDIR(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{int}\ MKDIR\_routine(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{char}**\ response);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{int}\ pre\_GET\_routine\_acc(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{char}**\ response,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ mtime,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ filesize);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{int}\ convert(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ result,\ \textcolor{keywordtype}{char}*\ str);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{int}\ recv\_convert\_prefix(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}*\ prefix);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{char}*\ add\_prefix(\textcolor{keywordtype}{char}*\ message);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{int}\ recv\_message(\textcolor{keywordtype}{int}\ sockD,\ \textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ message\_len);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{int}\ get\_int\_len(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ number);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ DEFAULT\_FILE\_BLOCK\_SIZE\ 1048576}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

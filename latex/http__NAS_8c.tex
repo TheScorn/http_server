@@ -1,0 +1,50 @@
+\doxysection{http\+\_\+\+NAS.\+c File Reference}
+\hypertarget{http__NAS_8c}{}\label{http__NAS_8c}\index{http\_NAS.c@{http\_NAS.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include "{}NAS\+\_\+\+API.\+h"{}}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for http\+\_\+\+NAS.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{http__NAS_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274}{http\+\_\+\+NAS\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, regmatch\+\_\+t \texorpdfstring{$\ast$}{*}NAS\+\_\+matches, int session\+\_\+id\+\_\+length, struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}NAS\+\_\+add, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Function for handling all NAS requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274}\label{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274} 
+\index{http\_NAS.c@{http\_NAS.c}!http\_NAS\_routine@{http\_NAS\_routine}}
+\index{http\_NAS\_routine@{http\_NAS\_routine}!http\_NAS.c@{http\_NAS.c}}
+\doxysubsubsection{\texorpdfstring{http\_NAS\_routine()}{http\_NAS\_routine()}}
+{\footnotesize\ttfamily int http\+\_\+\+NAS\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{regmatch\+\_\+t \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+matches,  }\item[{int}]{session\+\_\+id\+\_\+length,  }\item[{struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+add,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Function for handling all NAS requests. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function. This funcion does not automatically close client\+\_\+fd socket.\\
+\hline
+{\em buffer} & pointer to null-\/terminated string with message recieved from user. After execution, buffer is automatically freed so that if NAS communication takes a long time, the memory is not unneccessaryly occupied.\\
+\hline
+{\em NAS\+\_\+matches} & pointer to regmatch\+\_\+t struct where results of regexec on buffer are stored.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, negative ints on fatal, server errors\+: -\/1 if send error occured, -\/2 if database could not be opened, -\/3 if SELECT query failed, -\/4 if bind failed, -\/5 if send error occured, -\/6 if NAS response was in some way unexpected, -\/7 positive ints on user or external NAS server errors\+: 1 if authorization unsuccessful, 2 if no NAS login info found, 3 if uri for NAS was too long, 4 if unable to connect to NAS, 5 if NAS sent an error 
+\end{DoxyReturn}

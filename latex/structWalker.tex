@@ -1,0 +1,68 @@
+\doxysection{Walker Struct Reference}
+\hypertarget{structWalker}{}\label{structWalker}\index{Walker@{Walker}}
+
+
+Collaboration diagram for Walker\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structWalker__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structWalker_ac6e8e756b5da8f187b9cf6b94560f352}\label{structWalker_ac6e8e756b5da8f187b9cf6b94560f352} 
+\mbox{\hyperlink{structParse}{Parse}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Parse}
+\item 
+\Hypertarget{structWalker_a46cbdf0ccdcf736096a2f168218d28fe}\label{structWalker_a46cbdf0ccdcf736096a2f168218d28fe} 
+int(\texorpdfstring{$\ast$}{*} {\bfseries x\+Expr\+Callback} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{structWalker_a76a2f8850bf1db17955fe85d65831cb0}\label{structWalker_a76a2f8850bf1db17955fe85d65831cb0} 
+int(\texorpdfstring{$\ast$}{*} {\bfseries x\+Select\+Callback} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{structWalker_ad35c57031847321ab3db9b7c0946b5e7}\label{structWalker_ad35c57031847321ab3db9b7c0946b5e7} 
+void(\texorpdfstring{$\ast$}{*} {\bfseries x\+Select\+Callback2} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{structWalker_a1183df46d2b0ecac73e76336067cf207}\label{structWalker_a1183df46d2b0ecac73e76336067cf207} 
+int {\bfseries walker\+Depth}
+\item 
+\Hypertarget{structWalker_a9b3b4c4db76d5c5a9c4eca60e347f5ee}\label{structWalker_a9b3b4c4db76d5c5a9c4eca60e347f5ee} 
+u16 {\bfseries e\+Code}
+\item 
+\Hypertarget{structWalker_ab0b60708a638a1a224518819d671ff28}\label{structWalker_ab0b60708a638a1a224518819d671ff28} 
+u16 {\bfseries m\+WFlags}
+\item 
+\Hypertarget{structWalker_a054d6ed500633b1f50666286e975cd01}\label{structWalker_a054d6ed500633b1f50666286e975cd01} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structNameContext}{NameContext}} \texorpdfstring{$\ast$}{*} {\bfseries pNC}\\
+\>int {\bfseries n}\\
+\>int {\bfseries iCur}\\
+\>int {\bfseries sz}\\
+\>\mbox{\hyperlink{structSrcList}{SrcList}} \texorpdfstring{$\ast$}{*} {\bfseries pSrcList}\\
+\>struct CCurHint \texorpdfstring{$\ast$}{*} {\bfseries pCCurHint}\\
+\>struct \mbox{\hyperlink{structRefSrcList}{RefSrcList}} \texorpdfstring{$\ast$}{*} {\bfseries pRefSrcList}\\
+\>int \texorpdfstring{$\ast$}{*} {\bfseries aiCol}\\
+\>struct \mbox{\hyperlink{structIdxCover}{IdxCover}} \texorpdfstring{$\ast$}{*} {\bfseries pIdxCover}\\
+\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} {\bfseries pGroupBy}\\
+\>\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} {\bfseries pSelect}\\
+\>struct \mbox{\hyperlink{structWindowRewrite}{WindowRewrite}} \texorpdfstring{$\ast$}{*} {\bfseries pRewrite}\\
+\>struct \mbox{\hyperlink{structWhereConst}{WhereConst}} \texorpdfstring{$\ast$}{*} {\bfseries pConst}\\
+\>struct \mbox{\hyperlink{structRenameCtx}{RenameCtx}} \texorpdfstring{$\ast$}{*} {\bfseries pRename}\\
+\>struct \mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} {\bfseries pTab}\\
+\>struct \mbox{\hyperlink{structCoveringIndexCheck}{CoveringIndexCheck}} \texorpdfstring{$\ast$}{*} {\bfseries pCovIdxCk}\\
+\>\mbox{\hyperlink{structSrcItem}{SrcItem}} \texorpdfstring{$\ast$}{*} {\bfseries pSrcItem}\\
+\>\mbox{\hyperlink{structDbFixer}{DbFixer}} \texorpdfstring{$\ast$}{*} {\bfseries pFix}\\
+\>\mbox{\hyperlink{structsqlite3__value}{Mem}} \texorpdfstring{$\ast$}{*} {\bfseries aMem}\\
+\>struct \mbox{\hyperlink{structCheckOnCtx}{CheckOnCtx}} \texorpdfstring{$\ast$}{*} {\bfseries pCheckOnCtx}\\
+\} {\bfseries u}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

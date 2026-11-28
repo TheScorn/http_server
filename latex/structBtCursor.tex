@@ -1,0 +1,80 @@
+\doxysection{Bt\+Cursor Struct Reference}
+\hypertarget{structBtCursor}{}\label{structBtCursor}\index{BtCursor@{BtCursor}}
+
+
+Collaboration diagram for Bt\+Cursor\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structBtCursor__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structBtCursor_a30ab5e7109965b34a08562a7b7e6de15}\label{structBtCursor_a30ab5e7109965b34a08562a7b7e6de15} 
+u8 {\bfseries e\+State}
+\item 
+\Hypertarget{structBtCursor_ab120d81b3550eabce37f377cbdae8836}\label{structBtCursor_ab120d81b3550eabce37f377cbdae8836} 
+u8 {\bfseries cur\+Flags}
+\item 
+\Hypertarget{structBtCursor_aff2ef1cec10fbfc0c2d35277b5ee4432}\label{structBtCursor_aff2ef1cec10fbfc0c2d35277b5ee4432} 
+u8 {\bfseries cur\+Pager\+Flags}
+\item 
+\Hypertarget{structBtCursor_ad8c66c31cf1a2c2181d61a64ca951a8a}\label{structBtCursor_ad8c66c31cf1a2c2181d61a64ca951a8a} 
+u8 {\bfseries hints}
+\item 
+\Hypertarget{structBtCursor_ab1dfdbd6c9ec6cdb21cdb5deaa6d5ecb}\label{structBtCursor_ab1dfdbd6c9ec6cdb21cdb5deaa6d5ecb} 
+int {\bfseries skip\+Next}
+\item 
+\Hypertarget{structBtCursor_a2ad810542eaf99c9919c585624bead6f}\label{structBtCursor_a2ad810542eaf99c9919c585624bead6f} 
+\mbox{\hyperlink{structBtree}{Btree}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Btree}
+\item 
+\Hypertarget{structBtCursor_ae2dbcc15e63d349774a7ad6caef4d096}\label{structBtCursor_ae2dbcc15e63d349774a7ad6caef4d096} 
+Pgno \texorpdfstring{$\ast$}{*} {\bfseries a\+Overflow}
+\item 
+\Hypertarget{structBtCursor_a3c979824f27f63678d7a2b02311bc330}\label{structBtCursor_a3c979824f27f63678d7a2b02311bc330} 
+void \texorpdfstring{$\ast$}{*} {\bfseries p\+Key}
+\item 
+\Hypertarget{structBtCursor_a61c245712549192f7644e5ac23c00b74}\label{structBtCursor_a61c245712549192f7644e5ac23c00b74} 
+\mbox{\hyperlink{structBtShared}{Bt\+Shared}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Bt}
+\item 
+\Hypertarget{structBtCursor_ad2f8fe3aa7d3fa3309692b3e8a8c2395}\label{structBtCursor_ad2f8fe3aa7d3fa3309692b3e8a8c2395} 
+\mbox{\hyperlink{structBtCursor}{Bt\+Cursor}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Next}
+\item 
+\Hypertarget{structBtCursor_a9934b348c6e9f4808d8f98ea78788fbe}\label{structBtCursor_a9934b348c6e9f4808d8f98ea78788fbe} 
+\mbox{\hyperlink{structCellInfo}{Cell\+Info}} {\bfseries info}
+\item 
+\Hypertarget{structBtCursor_a23f6a271258c109aaeda0ba19e808f92}\label{structBtCursor_a23f6a271258c109aaeda0ba19e808f92} 
+i64 {\bfseries n\+Key}
+\item 
+\Hypertarget{structBtCursor_a0b038f63a5b1b9df0b892e0773ffdd29}\label{structBtCursor_a0b038f63a5b1b9df0b892e0773ffdd29} 
+Pgno {\bfseries pgno\+Root}
+\item 
+\Hypertarget{structBtCursor_adfe516b0ae2c030f5963fda944bf6d8e}\label{structBtCursor_adfe516b0ae2c030f5963fda944bf6d8e} 
+i8 {\bfseries i\+Page}
+\item 
+\Hypertarget{structBtCursor_a37db7ea50e0f355ea6a3d8d3213722c3}\label{structBtCursor_a37db7ea50e0f355ea6a3d8d3213722c3} 
+u8 {\bfseries cur\+Int\+Key}
+\item 
+\Hypertarget{structBtCursor_a98bcbd9801b61e38b4a1a4442ad32ec5}\label{structBtCursor_a98bcbd9801b61e38b4a1a4442ad32ec5} 
+u16 {\bfseries ix}
+\item 
+\Hypertarget{structBtCursor_a61992c656430b08c77c002302aa3d8d1}\label{structBtCursor_a61992c656430b08c77c002302aa3d8d1} 
+u16 {\bfseries ai\+Idx} \mbox{[}BTCURSOR\+\_\+\+MAX\+\_\+\+DEPTH-\/1\mbox{]}
+\item 
+\Hypertarget{structBtCursor_ad2360bda13f959ed70672eb421fdb5ec}\label{structBtCursor_ad2360bda13f959ed70672eb421fdb5ec} 
+struct \mbox{\hyperlink{structKeyInfo}{Key\+Info}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Key\+Info}
+\item 
+\Hypertarget{structBtCursor_ac2330fc36a0a3142bbab95dad4874a03}\label{structBtCursor_ac2330fc36a0a3142bbab95dad4874a03} 
+\mbox{\hyperlink{structMemPage}{Mem\+Page}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Page}
+\item 
+\Hypertarget{structBtCursor_ac4e6357050287ac58088aab7ec5f0719}\label{structBtCursor_ac4e6357050287ac58088aab7ec5f0719} 
+\mbox{\hyperlink{structMemPage}{Mem\+Page}} \texorpdfstring{$\ast$}{*} {\bfseries ap\+Page} \mbox{[}BTCURSOR\+\_\+\+MAX\+\_\+\+DEPTH-\/1\mbox{]}
+\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

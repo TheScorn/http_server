@@ -1,0 +1,605 @@
+\doxysection{NAS\+\_\+\+API.\+c File Reference}
+\hypertarget{NAS__API_8c}{}\label{NAS__API_8c}\index{NAS\_API.c@{NAS\_API.c}}
+{\ttfamily \#include "{}NAS\+\_\+\+API.\+h"{}}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+Include dependency graph for NAS\+\_\+\+API.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{NAS__API_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{NAS__API_8c_a3d4bf51a8ed061a63bc2db70f066db86}{send\+\_\+\+ACCEPT}} (int sockD)
+\begin{DoxyCompactList}\small\item\em sending ACCEPT to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a09ad83bdc927e8b862d14a8003295ed5}{send\+\_\+\+REFUSE}} (int sockD)
+\begin{DoxyCompactList}\small\item\em sending REFUSE to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_af902356098f91336176b98fedd4aef98}{send\+\_\+\+ACK}} (int sockD)
+\begin{DoxyCompactList}\small\item\em sending ACK to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a3e00a4012f8a82d8099b257ea7797869}{send\+\_\+\+TEST}} (int sockD)
+\begin{DoxyCompactList}\small\item\em sending TEST to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a3be4aa51883a17b77e95b296368a5095}{TEST\+\_\+routine}} (int sockD)
+\begin{DoxyCompactList}\small\item\em TEST for server response routine. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a7c94c9ece76c561d0b77fccaddb698c4}{test\+\_\+\+NAS\+\_\+connection}} (struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}NAS\+\_\+add)
+\begin{DoxyCompactList}\small\item\em routine for testing server connection \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_aeea9578fd61be87245ff69d55e124e32}{send\+\_\+\+LOGINTEST}} (int sockD, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em sending LOGINTEST to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_aa3da5e704ee9b4bbc920147d57aed6e0}{LOGINTEST\+\_\+routine}} (int sockD, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Encapsulation of LOGINTEST routine. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_af3e8c7160ee2c5b98277e8c8f06da91a}{convert}} (unsigned long long \texorpdfstring{$\ast$}{*}result, char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Conversion function from str to ull. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{NAS__API_8c_aeb46e75ec89c522f9c1cb3dc34708b0c}{add\+\_\+prefix}} (char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Prepend message with length-\/prefix. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a5e47011807d4f5c83bc66cc0db29929a}{recv\+\_\+convert\+\_\+prefix}} (int sockD, unsigned long long \texorpdfstring{$\ast$}{*}prefix)
+\begin{DoxyCompactList}\small\item\em recieving and converting prefix to ull routine. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a283cf8f663318c48611b32513594224d}{recv\+\_\+message}} (int sockD, char \texorpdfstring{$\ast$}{*}buffer, unsigned long long message\+\_\+len)
+\begin{DoxyCompactList}\small\item\em Simple recieve message routine. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a2c6b5a381572fc88c5554569c5189d57}{send\+\_\+\+LIST}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Sending LIST to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_ad42a0ee3745077f90b004ea9dbc71634}{LIST\+\_\+routine}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}list\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em routine for sending LIST request and recieving answer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a6b0d4f64b57ca1cee41439a607bf5ba5}{LIST\+\_\+to\+\_\+json}} (char \texorpdfstring{$\ast$}{*}list\+\_\+buffer, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}list\+\_\+json)
+\begin{DoxyCompactList}\small\item\em Function for creating list of files as json. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_aa4d9ebfddb269928840ea03515238e77}{send\+\_\+\+GET}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Sending GET to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a93c902fcc9d7bec3b42ddd793d55008a}{pre\+\_\+\+GET\+\_\+routine\+\_\+acc}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}response, unsigned long long \texorpdfstring{$\ast$}{*}mtime, unsigned long long \texorpdfstring{$\ast$}{*}filesize)
+\begin{DoxyCompactList}\small\item\em routine for sending messages before recieving files \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_aaef7c75393515e3425db542793ac824d}{send\+\_\+\+PUT}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Sending PUT to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a8abbb807fdfff55c428fe0340219a3e7}{pre\+\_\+\+PUT\+\_\+routine}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}filename, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, unsigned long long \texorpdfstring{$\ast$}{*}filesize, unsigned long long \texorpdfstring{$\ast$}{*}mtime, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}response)
+\begin{DoxyCompactList}\small\item\em routine for comunication before sending file \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_abccc7d6a36d736368804ad77094adaa2}{send\+\_\+\+DEL}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, bool force\+\_\+flag)
+\begin{DoxyCompactList}\small\item\em Sending DEL to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a429fcbd9bc1a294d474d224d563c3672}{DEL\+\_\+routine}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}response)
+\begin{DoxyCompactList}\small\item\em routine for sending DEL and recieving answer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_abab4f7afd6dbf882f154b900e4a8c99b}{send\+\_\+\+MKDIR}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password)
+\begin{DoxyCompactList}\small\item\em Sending MKDIR to NAS server. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_a84fdec7c5b361695f322d4ef0f02a4e1}{MKDIR\+\_\+routine}} (int sockD, char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}response)
+\begin{DoxyCompactList}\small\item\em routine for sending MKDIR and recieving answer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{NAS__API_8c_ae9a80afeba40b4f4d688e0028f8bf50f}{get\+\_\+int\+\_\+len}} (unsigned long long number)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{NAS__API_8c_aeb46e75ec89c522f9c1cb3dc34708b0c}\label{NAS__API_8c_aeb46e75ec89c522f9c1cb3dc34708b0c} 
+\index{NAS\_API.c@{NAS\_API.c}!add\_prefix@{add\_prefix}}
+\index{add\_prefix@{add\_prefix}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{add\_prefix()}{add\_prefix()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} add\+\_\+prefix (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{message }\end{DoxyParamCaption})}
+
+
+
+Prepend message with length-\/prefix. 
+
+Function prepends message with 16 hexadecimal digits describing its length. NOTE! returned message is dynamically alocated so it needs to be freed outside this function.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & pointer to null-\/terminated string with message to be modified\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+null-\/terminated string prepended with length prefix. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_af3e8c7160ee2c5b98277e8c8f06da91a}\label{NAS__API_8c_af3e8c7160ee2c5b98277e8c8f06da91a} 
+\index{NAS\_API.c@{NAS\_API.c}!convert@{convert}}
+\index{convert@{convert}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}}
+{\footnotesize\ttfamily int convert (\begin{DoxyParamCaption}\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{result,  }\item[{char \texorpdfstring{$\ast$}{*}}]{str }\end{DoxyParamCaption})}
+
+
+
+Conversion function from str to ull. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em result} & pointer to unsigned long long where result is stored\\
+\hline
+{\em str} & pointer to null-\/terminated string containing hex value.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if conversion successful, -\/1 if string was not a number, -\/2 i the value does not fit in ull, -\/3 if 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a429fcbd9bc1a294d474d224d563c3672}\label{NAS__API_8c_a429fcbd9bc1a294d474d224d563c3672} 
+\index{NAS\_API.c@{NAS\_API.c}!DEL\_routine@{DEL\_routine}}
+\index{DEL\_routine@{DEL\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{DEL\_routine()}{DEL\_routine()}}
+{\footnotesize\ttfamily int DEL\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{response }\end{DoxyParamCaption})}
+
+
+
+routine for sending DEL and recieving answer. 
+
+This function always sends force\+\_\+delete flag set to true.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login.\\
+\hline
+{\em password} & pointer to null-\/terminated string with password.\\
+\hline
+{\em response} & pointer to null-\/terminated string with response from NAS. This pointer will be dynamically allocated after use if this function returns with value \texorpdfstring{$>$}{>} 0 and it will contain message from server. In this case this memory needs to be manually freed. For any other return value, user should not try to free this pointer.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured while sending DEL request, -\/2 if server closed connection while sending prefix, -\/3 if error occured during prefix recieve, -\/4 if conversion error occured, -\/5 if server closed connection while sending response -\/6 if error occured during response recieve -\/7 if unexpected message from NAS recieved 1 if error 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_ae9a80afeba40b4f4d688e0028f8bf50f}\label{NAS__API_8c_ae9a80afeba40b4f4d688e0028f8bf50f} 
+\index{NAS\_API.c@{NAS\_API.c}!get\_int\_len@{get\_int\_len}}
+\index{get\_int\_len@{get\_int\_len}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{get\_int\_len()}{get\_int\_len()}}
+{\footnotesize\ttfamily int get\+\_\+int\+\_\+len (\begin{DoxyParamCaption}\item[{unsigned long long}]{number }\end{DoxyParamCaption})}
+
+\Hypertarget{NAS__API_8c_ad42a0ee3745077f90b004ea9dbc71634}\label{NAS__API_8c_ad42a0ee3745077f90b004ea9dbc71634} 
+\index{NAS\_API.c@{NAS\_API.c}!LIST\_routine@{LIST\_routine}}
+\index{LIST\_routine@{LIST\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{LIST\_routine()}{LIST\_routine()}}
+{\footnotesize\ttfamily int LIST\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{list\+\_\+buffer }\end{DoxyParamCaption})}
+
+
+
+routine for sending LIST request and recieving answer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login.\\
+\hline
+{\em password} & pointer to null-\/terminated string with password.\\
+\hline
+{\em list\+\_\+buffer} & pointer to null-\/terminated string where the LIST answer from server should be stored. If this function returns 0, the memory for the list will be dynamically allocated and needs to be freed manually after use. If function returns with value \texorpdfstring{$>$}{>} 0, this string will be set to the error recieved from NAS server. In this case it should be freed as well. On fatal errors (return \texorpdfstring{$<$}{<} 0) list\+\_\+buffer will be freed automatically.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured inside send\+\_\+\+LIST, -\/2 if server closed connection while sending prefix, -\/3 if error occured during prefix recieve, -\/4 if error occured during conversion, -\/5 if server closed connection while sending list, -\/6 if error occured while sending list. 1 if server sent an error message instead of list. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a6b0d4f64b57ca1cee41439a607bf5ba5}\label{NAS__API_8c_a6b0d4f64b57ca1cee41439a607bf5ba5} 
+\index{NAS\_API.c@{NAS\_API.c}!LIST\_to\_json@{LIST\_to\_json}}
+\index{LIST\_to\_json@{LIST\_to\_json}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{LIST\_to\_json()}{LIST\_to\_json()}}
+{\footnotesize\ttfamily int LIST\+\_\+to\+\_\+json (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{list\+\_\+buffer,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{list\+\_\+json }\end{DoxyParamCaption})}
+
+
+
+Function for creating list of files as json. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em list\+\_\+buffer} & pointer to null-\/termiated string containing raw list message from NAS\\
+\hline
+{\em list\+\_\+json} & char pointer where json formatted list should be stored\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successul 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_aa3da5e704ee9b4bbc920147d57aed6e0}\label{NAS__API_8c_aa3da5e704ee9b4bbc920147d57aed6e0} 
+\index{NAS\_API.c@{NAS\_API.c}!LOGINTEST\_routine@{LOGINTEST\_routine}}
+\index{LOGINTEST\_routine@{LOGINTEST\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{LOGINTEST\_routine()}{LOGINTEST\_routine()}}
+{\footnotesize\ttfamily int LOGINTEST\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+Encapsulation of LOGINTEST routine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful with valid login, -\/1 if send\+\_\+\+LOGINTEST returned with an error, -\/2 if recv\+\_\+convert\+\_\+prefix returned with an error, -\/3 if recv\+\_\+message returned with an error 1 if server responded with LOGINFALSE 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a84fdec7c5b361695f322d4ef0f02a4e1}\label{NAS__API_8c_a84fdec7c5b361695f322d4ef0f02a4e1} 
+\index{NAS\_API.c@{NAS\_API.c}!MKDIR\_routine@{MKDIR\_routine}}
+\index{MKDIR\_routine@{MKDIR\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{MKDIR\_routine()}{MKDIR\_routine()}}
+{\footnotesize\ttfamily int MKDIR\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{response }\end{DoxyParamCaption})}
+
+
+
+routine for sending MKDIR and recieving answer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login.\\
+\hline
+{\em password} & pointer to null-\/terminated string with password.\\
+\hline
+{\em response} & pointer to null-\/terminated string with response from NAS. This pointer will be dynamically allocated after use if this function returns with value \texorpdfstring{$>$}{>} 0 and it will contain message from server. In this case this memory needs to be manually freed. For any other return value, user should not try to free this pointer.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured while sending MKDIR request, -\/2 if server closed connection while sending prefix, -\/3 if error occured during prefix recieve, -\/4 if conversion error occured, -\/5 if server closed connection while sending response -\/6 if error occured during response recieve -\/7 if unexpected message from NAS recieved 1 if 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a93c902fcc9d7bec3b42ddd793d55008a}\label{NAS__API_8c_a93c902fcc9d7bec3b42ddd793d55008a} 
+\index{NAS\_API.c@{NAS\_API.c}!pre\_GET\_routine\_acc@{pre\_GET\_routine\_acc}}
+\index{pre\_GET\_routine\_acc@{pre\_GET\_routine\_acc}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{pre\_GET\_routine\_acc()}{pre\_GET\_routine\_acc()}}
+{\footnotesize\ttfamily int pre\+\_\+\+GET\+\_\+routine\+\_\+acc (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{response,  }\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{mtime,  }\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{filesize }\end{DoxyParamCaption})}
+
+
+
+routine for sending messages before recieving files 
+
+Routine encapsulates sending GET request, recieving metadata, sending ACCEPT, comparing filesize in metadata to prefix. Note that this routine ALWAYS sends ACCEPT. User should be sure he wants to get the file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket secriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with logic\\
+\hline
+{\em response} & pointer to null-\/terminated string with response from NAS. This pointer will be dynamically allocated after use if this returns with value \texorpdfstring{$>$}{>} 0 and it will contain message from server. In this case this memory needs to be manually freed. For any other return value, user should not try to free this pointer.\\
+\hline
+{\em mtime} & pointer to unsigned long long where the last modification time will be stored. This memory needs to be allocated beforehand.\\
+\hline
+{\em filesize} & pointer to unsigned long long where the filesize will be stored. This memory needs to be allocated beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured while sending GET message, -\/2 or -\/14 if server closed connection while sending prefix, -\/3 or -\/15 if error occured during prefix recieve -\/4 or -\/16 if conversion error occured -\/5 if server closed connection while sending response -\/6 if error occured during response recieve -\/7 if mtime was not a number -\/8 if number does not fit in ull -\/9 if mtime started as a number but it had garbage in the end -\/10 if filesize was not a number -\/11 if number does not fit in ull -\/12 if filesize started as a number but it had garbage in the end -\/13 if error occured inside ACCEPT send -\/17 if filesize in metadata was not equal to secon prefix 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a8abbb807fdfff55c428fe0340219a3e7}\label{NAS__API_8c_a8abbb807fdfff55c428fe0340219a3e7} 
+\index{NAS\_API.c@{NAS\_API.c}!pre\_PUT\_routine@{pre\_PUT\_routine}}
+\index{pre\_PUT\_routine@{pre\_PUT\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{pre\_PUT\_routine()}{pre\_PUT\_routine()}}
+{\footnotesize\ttfamily int pre\+\_\+\+PUT\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{filesize,  }\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{mtime,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{response }\end{DoxyParamCaption})}
+
+
+
+routine for comunication before sending file 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path.\\
+\hline
+{\em filename} & pointer to null-\/terminated string with file-\/name.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login.\\
+\hline
+{\em password} & pointer to null-\/terminated string with password.\\
+\hline
+{\em filesize} & pointer to unsigned long long with filesize.\\
+\hline
+{\em mtime} & pointer to unsigned long long with last modification timestamp.\\
+\hline
+{\em response} & char double pointer where response from server is stored.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured in send\+\_\+\+PUT, -\/2 if server closed connection while sending prefix, -\/3 if error occured during prefix recv, -\/4 if error occured during prefix conversion, -\/5 if server closed connection while sending response, -\/6 if error occured during message recv, -\/7 if unknown response from server recieved, -\/8 if error occured during metadata send, -\/9 if error occured during ACCEPT/\+REFUSE recieve, -\/10 if unknown messge from server recieved, -\/11 if error occured during prefix send, 1 if ERROR recieved instead of ACK. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a5e47011807d4f5c83bc66cc0db29929a}\label{NAS__API_8c_a5e47011807d4f5c83bc66cc0db29929a} 
+\index{NAS\_API.c@{NAS\_API.c}!recv\_convert\_prefix@{recv\_convert\_prefix}}
+\index{recv\_convert\_prefix@{recv\_convert\_prefix}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{recv\_convert\_prefix()}{recv\_convert\_prefix()}}
+{\footnotesize\ttfamily int recv\+\_\+convert\+\_\+prefix (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{unsigned long long \texorpdfstring{$\ast$}{*}}]{prefix }\end{DoxyParamCaption})}
+
+
+
+recieving and converting prefix to ull routine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em prefix} & pointer to ull where converted prefix should be stored.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if server closed connection, -\/2 if error occured during prefix recieve, -\/3 if error occured during conversion. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a283cf8f663318c48611b32513594224d}\label{NAS__API_8c_a283cf8f663318c48611b32513594224d} 
+\index{NAS\_API.c@{NAS\_API.c}!recv\_message@{recv\_message}}
+\index{recv\_message@{recv\_message}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{recv\_message()}{recv\_message()}}
+{\footnotesize\ttfamily int recv\+\_\+message (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{unsigned long long}]{message\+\_\+len }\end{DoxyParamCaption})}
+
+
+
+Simple recieve message routine. 
+
+Function recieves and stores message in buffer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em buffer} & pointer to char array where recieved message should be stored. After successful execution it holds null-\/terminated string. NOTE that the memory for the buffer should be allocated before using this function and that the buffer needs to be at least one byte longer than the message\+\_\+len, so that null-\/terminator can fit.\\
+\hline
+{\em message\+\_\+len} & length of expected message in bytes\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if server closed connection, -\/2 if error occured during recv. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a3d4bf51a8ed061a63bc2db70f066db86}\label{NAS__API_8c_a3d4bf51a8ed061a63bc2db70f066db86} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_ACCEPT@{send\_ACCEPT}}
+\index{send\_ACCEPT@{send\_ACCEPT}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_ACCEPT()}{send\_ACCEPT()}}
+{\footnotesize\ttfamily int send\+\_\+\+ACCEPT (\begin{DoxyParamCaption}\item[{int}]{sockD }\end{DoxyParamCaption})}
+
+
+
+sending ACCEPT to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_af902356098f91336176b98fedd4aef98}\label{NAS__API_8c_af902356098f91336176b98fedd4aef98} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_ACK@{send\_ACK}}
+\index{send\_ACK@{send\_ACK}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_ACK()}{send\_ACK()}}
+{\footnotesize\ttfamily int send\+\_\+\+ACK (\begin{DoxyParamCaption}\item[{int}]{sockD }\end{DoxyParamCaption})}
+
+
+
+sending ACK to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_abccc7d6a36d736368804ad77094adaa2}\label{NAS__API_8c_abccc7d6a36d736368804ad77094adaa2} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_DEL@{send\_DEL}}
+\index{send\_DEL@{send\_DEL}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_DEL()}{send\_DEL()}}
+{\footnotesize\ttfamily int send\+\_\+\+DEL (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{bool}]{force\+\_\+flag }\end{DoxyParamCaption})}
+
+
+
+Sending DEL to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+{\em force\+\_\+flag} & boolean value setting the forced deletion option\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_aa4d9ebfddb269928840ea03515238e77}\label{NAS__API_8c_aa4d9ebfddb269928840ea03515238e77} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_GET@{send\_GET}}
+\index{send\_GET@{send\_GET}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_GET()}{send\_GET()}}
+{\footnotesize\ttfamily int send\+\_\+\+GET (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+Sending GET to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a2c6b5a381572fc88c5554569c5189d57}\label{NAS__API_8c_a2c6b5a381572fc88c5554569c5189d57} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_LIST@{send\_LIST}}
+\index{send\_LIST@{send\_LIST}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_LIST()}{send\_LIST()}}
+{\footnotesize\ttfamily int send\+\_\+\+LIST (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+Sending LIST to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_aeea9578fd61be87245ff69d55e124e32}\label{NAS__API_8c_aeea9578fd61be87245ff69d55e124e32} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_LOGINTEST@{send\_LOGINTEST}}
+\index{send\_LOGINTEST@{send\_LOGINTEST}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_LOGINTEST()}{send\_LOGINTEST()}}
+{\footnotesize\ttfamily int send\+\_\+\+LOGINTEST (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+sending LOGINTEST to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_abab4f7afd6dbf882f154b900e4a8c99b}\label{NAS__API_8c_abab4f7afd6dbf882f154b900e4a8c99b} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_MKDIR@{send\_MKDIR}}
+\index{send\_MKDIR@{send\_MKDIR}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_MKDIR()}{send\_MKDIR()}}
+{\footnotesize\ttfamily int send\+\_\+\+MKDIR (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+Sending MKDIR to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_aaef7c75393515e3425db542793ac824d}\label{NAS__API_8c_aaef7c75393515e3425db542793ac824d} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_PUT@{send\_PUT}}
+\index{send\_PUT@{send\_PUT}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_PUT()}{send\_PUT()}}
+{\footnotesize\ttfamily int send\+\_\+\+PUT (\begin{DoxyParamCaption}\item[{int}]{sockD,  }\item[{char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password }\end{DoxyParamCaption})}
+
+
+
+Sending PUT to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+{\em path} & pointer to null-\/terminated string with path\\
+\hline
+{\em login} & pointer to null-\/terminated string with login\\
+\hline
+{\em password} & pointer to null-\/terminated string with password\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a09ad83bdc927e8b862d14a8003295ed5}\label{NAS__API_8c_a09ad83bdc927e8b862d14a8003295ed5} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_REFUSE@{send\_REFUSE}}
+\index{send\_REFUSE@{send\_REFUSE}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_REFUSE()}{send\_REFUSE()}}
+{\footnotesize\ttfamily int send\+\_\+\+REFUSE (\begin{DoxyParamCaption}\item[{int}]{sockD }\end{DoxyParamCaption})}
+
+
+
+sending REFUSE to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a3e00a4012f8a82d8099b257ea7797869}\label{NAS__API_8c_a3e00a4012f8a82d8099b257ea7797869} 
+\index{NAS\_API.c@{NAS\_API.c}!send\_TEST@{send\_TEST}}
+\index{send\_TEST@{send\_TEST}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{send\_TEST()}{send\_TEST()}}
+{\footnotesize\ttfamily int send\+\_\+\+TEST (\begin{DoxyParamCaption}\item[{int}]{sockD }\end{DoxyParamCaption})}
+
+
+
+sending TEST to NAS server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket desciptor. Socket should be connected to NAS beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured during send. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a7c94c9ece76c561d0b77fccaddb698c4}\label{NAS__API_8c_a7c94c9ece76c561d0b77fccaddb698c4} 
+\index{NAS\_API.c@{NAS\_API.c}!test\_NAS\_connection@{test\_NAS\_connection}}
+\index{test\_NAS\_connection@{test\_NAS\_connection}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{test\_NAS\_connection()}{test\_NAS\_connection()}}
+{\footnotesize\ttfamily int test\+\_\+\+NAS\+\_\+connection (\begin{DoxyParamCaption}\item[{struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+add }\end{DoxyParamCaption})}
+
+
+
+routine for testing server connection 
+
+Function establishes connection with NAS, then, using TEST\+\_\+routine, checks server response.
+
+
+\begin{DoxyParams}{Parameters}
+{\em NAS\+\_\+add} & pointer to sockaddr\+\_\+in struct, that stores NAS connection info.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful and TEST passed, -\/1 if connection error occured, -\/2 if error occured during send\+\_\+\+TEST, -\/3 if error occured during ACK recieve, -\/4 if response from server was not ACK. 
+\end{DoxyReturn}
+\Hypertarget{NAS__API_8c_a3be4aa51883a17b77e95b296368a5095}\label{NAS__API_8c_a3be4aa51883a17b77e95b296368a5095} 
+\index{NAS\_API.c@{NAS\_API.c}!TEST\_routine@{TEST\_routine}}
+\index{TEST\_routine@{TEST\_routine}!NAS\_API.c@{NAS\_API.c}}
+\doxysubsubsection{\texorpdfstring{TEST\_routine()}{TEST\_routine()}}
+{\footnotesize\ttfamily int TEST\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{sockD }\end{DoxyParamCaption})}
+
+
+
+TEST for server response routine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sockD} & socket descriptor. Socket should be connected to NAS beforehand.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful and ACK recieved, -\/1 if error occured in send\+\_\+\+TEST, -\/2 if error occured during ACK recieve, 1 if response was not ACK. 
+\end{DoxyReturn}

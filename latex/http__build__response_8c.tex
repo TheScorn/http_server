@@ -1,0 +1,95 @@
+\doxysection{http\+\_\+build\+\_\+response.\+c File Reference}
+\hypertarget{http__build__response_8c}{}\label{http__build__response_8c}\index{http\_build\_response.c@{http\_build\_response.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$dirent.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$sys/types.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for http\+\_\+build\+\_\+response.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{http__build__response_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__build__response_8c_adb2abf8012ab718dba14407a138afa25}{load\+\_\+file}} (char \texorpdfstring{$\ast$}{*}file\+\_\+path, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}file)
+\begin{DoxyCompactList}\small\item\em Function for loading file into a buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__build__response_8c_a15269149e36e27f51e63574b004f92f6}{add\+\_\+response\+\_\+header}} (char \texorpdfstring{$\ast$}{*}raw, const char \texorpdfstring{$\ast$}{*}file\+\_\+ext, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}processed)
+\begin{DoxyCompactList}\small\item\em adding header to http response \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__build__response_8c_a3ec161105ae8b6d09dd237a335645f7a}{build\+\_\+http\+\_\+response}} (const char \texorpdfstring{$\ast$}{*}file\+\_\+path, const char \texorpdfstring{$\ast$}{*}file\+\_\+ext, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}response)
+\begin{DoxyCompactList}\small\item\em Function encapsulating opening files and adding HTTP headers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__build__response_8c_a15269149e36e27f51e63574b004f92f6}\label{http__build__response_8c_a15269149e36e27f51e63574b004f92f6} 
+\index{http\_build\_response.c@{http\_build\_response.c}!add\_response\_header@{add\_response\_header}}
+\index{add\_response\_header@{add\_response\_header}!http\_build\_response.c@{http\_build\_response.c}}
+\doxysubsubsection{\texorpdfstring{add\_response\_header()}{add\_response\_header()}}
+{\footnotesize\ttfamily int add\+\_\+response\+\_\+header (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{raw,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+ext,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{processed }\end{DoxyParamCaption})}
+
+
+
+adding header to http response 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw} & char pointer to null-\/terminated string with http response without header\\
+\hline
+{\em file\+\_\+ext} & const char pointer to file extension\\
+\hline
+{\em processed} & pointer to char pointer where result is stored\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 
+\end{DoxyReturn}
+\Hypertarget{http__build__response_8c_a3ec161105ae8b6d09dd237a335645f7a}\label{http__build__response_8c_a3ec161105ae8b6d09dd237a335645f7a} 
+\index{http\_build\_response.c@{http\_build\_response.c}!build\_http\_response@{build\_http\_response}}
+\index{build\_http\_response@{build\_http\_response}!http\_build\_response.c@{http\_build\_response.c}}
+\doxysubsubsection{\texorpdfstring{build\_http\_response()}{build\_http\_response()}}
+{\footnotesize\ttfamily int build\+\_\+http\+\_\+response (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+path,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+ext,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{response }\end{DoxyParamCaption})}
+
+
+
+Function encapsulating opening files and adding HTTP headers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+path} & const char pointer to null-\/terminated string where path to the file is stored\\
+\hline
+{\em file\+\_\+ext} & const char pointer to null-\/terminated string where file extension is stored\\
+\hline
+{\em response} & char pointer where the result of this function is stored. After this function executes, this will point to dynamically allocated memory, which needs to be freed manually.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if file could not be opened. 
+\end{DoxyReturn}
+\Hypertarget{http__build__response_8c_adb2abf8012ab718dba14407a138afa25}\label{http__build__response_8c_adb2abf8012ab718dba14407a138afa25} 
+\index{http\_build\_response.c@{http\_build\_response.c}!load\_file@{load\_file}}
+\index{load\_file@{load\_file}!http\_build\_response.c@{http\_build\_response.c}}
+\doxysubsubsection{\texorpdfstring{load\_file()}{load\_file()}}
+{\footnotesize\ttfamily int load\+\_\+file (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{file\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{file }\end{DoxyParamCaption})}
+
+
+
+Function for loading file into a buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+path} & char pointer to null-\/terminated string where path to file is stored.\\
+\hline
+{\em file} & pointer to char pointer used to store loaded file. After successful execution memory will be dynamically allocated and needs to be manually freed.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if file could not be opened or file\+\_\+path was NULL. 
+\end{DoxyReturn}

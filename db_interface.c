@@ -111,13 +111,18 @@ int get_file_info(char* db_path, char *filename, struct file_info_struct* file_i
  * @return 0 if authentication correct, 
  * -1 if no database found, -2 if prepare failed, 
  * -3 if bind failed, -4 if no user found, 
- * -5 if execution failed, -6 if password incorrect.
+ * -5 if execution failed, -6 if password incorrect, -7 for timeout error.
  */
 int authenticate(char* db_path, char* login, char* password, int* user_id) {
     sqlite3 *db;
     if(sqlite3_open(db_path, &db) != 0) {
         //jeśli nie ma bazy danych
         return -1;
+    }
+
+    if(sqlite3_busy_timeout(db, 500) != SQLITE_OK) {
+        sqlite3_close(db);
+        return -7;
     }
 
     sqlite3_stmt *stmt; //statement sqlite3
@@ -184,13 +189,18 @@ int authenticate(char* db_path, char* login, char* password, int* user_id) {
  * @param expiry int representing time when token expires
  * 
  * @return 0 if execution successful, -1 if database could not be opened, -2 if prepare failed,
- * -3 if bind failed, -4 if execution failed.
+ * -3 if bind failed, -4 if execution failed, -5 if timeout failed.
  */
 int save_session_id(char* db_path, char* session_id, int user_id, time_t expiry) {
     sqlite3* db;
     if(sqlite3_open(db_path, &db) != 0) {
         //jeśli nie ma bazy danych
         return -1;
+    }
+
+    if(sqlite3_busy_timeout(db, 500) != SQLITE_OK) {
+        sqlite3_close(db);
+        return -5;
     }
 
 

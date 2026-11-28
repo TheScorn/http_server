@@ -1,0 +1,48 @@
+\doxysection{http\+\_\+get.\+c File Reference}
+\hypertarget{http__get_8c}{}\label{http__get_8c}\index{http\_get.c@{http\_get.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include "{}PPHP.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for http\+\_\+get.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{http__get_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__get_8c_ab6ec10ec79974899adfbde8243e0acc8}{http\+\_\+get\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, regmatch\+\_\+t \texorpdfstring{$\ast$}{*}matches, int uri\+\_\+max\+\_\+len, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Function for handling GET requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__get_8c_ab6ec10ec79974899adfbde8243e0acc8}\label{http__get_8c_ab6ec10ec79974899adfbde8243e0acc8} 
+\index{http\_get.c@{http\_get.c}!http\_get\_routine@{http\_get\_routine}}
+\index{http\_get\_routine@{http\_get\_routine}!http\_get.c@{http\_get.c}}
+\doxysubsubsection{\texorpdfstring{http\_get\_routine()}{http\_get\_routine()}}
+{\footnotesize\ttfamily int http\+\_\+get\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{regmatch\+\_\+t \texorpdfstring{$\ast$}{*}}]{matches,  }\item[{int}]{uri\+\_\+max\+\_\+len,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Function for handling GET requests. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function. This funcion does not automatically close client\+\_\+fd socket.\\
+\hline
+{\em buffer} & pointer to null-\/terminated string with message recieved from user.\\
+\hline
+{\em matches} & pointer to regmtach\+\_\+t struct with indexes telling where in buffer URI starts and stops.\\
+\hline
+{\em uri\+\_\+max\+\_\+len} & int that limits uri length.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful. Any other value is considered an error. Every positive coded error is assumed to be originating from the user, negative coded errors are internal and should be treated as fatal. List of fatal errors\+: -\/1 if send failed inside any function, -\/2 if Database could not be opened, -\/3 bind or prepare failed, -\/4 if file could not be opened despite beeing resolved earlier in Database,
+\end{DoxyReturn}
+List of user-\/errors\+: 1 if URI sent was too long, 2 if page was not found, 3 if invalid token presented, 4 if user had insufficient rights to access requested resource 

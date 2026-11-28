@@ -45,9 +45,6 @@ void *handle_client(void *arg) {
 
     free(args);
 
-    #ifdef DEBUG
-    printf("DEBUG mode: args assigned and freed.\n");
-    #endif
     //trzeba zaimplementować sprawdzanie typu połączenia
     //rozbić tą funkcję na kilka mniejszych
     //0: NONE - nierozpoznane połączenie
@@ -62,15 +59,21 @@ void *handle_client(void *arg) {
     //miejsce na przychodzącą wiad
 
 
-    //odebranie wiad
-    ssize_t bytes_received = recv(client_fd, buffer, buffer_size, 0);
-    //czy cokolwiek odebrane
-    if(bytes_received == 0) {
+    int recv_status = http_recv(client_fd, &buffer, buffer_size);
+    if(recv_status != 0) {
         free(buffer);
         close(client_fd);
         return NULL;
     }
-
+    //odebranie wiad
+    //ssize_t bytes_received = recv(client_fd, buffer, buffer_size, 0);
+    //czy cokolwiek odebrane
+    //if(bytes_received == 0) {
+    //    free(buffer);
+    //    close(client_fd);
+    //    return NULL;
+    //}
+    
     //////////////////////sprawdzamy czy to typ 1
     regex_t regex;
     regcomp(&regex, "^GET /([^ ]*) HTTP/1", REG_EXTENDED);

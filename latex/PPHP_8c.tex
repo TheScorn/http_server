@@ -1,0 +1,164 @@
+\doxysection{PPHP.\+c File Reference}
+\hypertarget{PPHP_8c}{}\label{PPHP_8c}\index{PPHP.c@{PPHP.c}}
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}PPHP.\+h"{}}\newline
+Include dependency graph for PPHP.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{PPHP_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{PPHP_8c_a093156555291f31123cdb27a4e279902}{PPHP\+\_\+first\+\_\+field\+\_\+insert}} (char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size, char \texorpdfstring{$\ast$}{*}unprocessed, char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Function for simple single insert operations. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{PPHP_8c_a550d215e2ae99d6eb72d9fe6811f2502}{PPHP\+\_\+var\+\_\+field\+\_\+insert}} (char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size, char \texorpdfstring{$\ast$}{*}unprocessed, char \texorpdfstring{$\ast$}{*}variable, char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Function for insert operation based on variable. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{PPHP_8c_a5c8251ca76c9ae902de006dc3bfd352a}{PPHP\+\_\+key\+\_\+val\+\_\+insert}} (char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size, char \texorpdfstring{$\ast$}{*}unprocessed, char keys\mbox{[}$\,$\mbox{]}\mbox{[}20\mbox{]}, char values\mbox{[}$\,$\mbox{]}\mbox{[}30\mbox{]}, int dict\+\_\+len)
+\begin{DoxyCompactList}\small\item\em Function for inserting values to coresponding fields. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{PPHP_8c_af8ba006388edf310cfc4d844e25d4518}{find\+\_\+matches}} (char \texorpdfstring{$\ast$}{*}buffer, struct matches\+\_\+struct \texorpdfstring{$\ast$}{*}matches)
+\begin{DoxyCompactList}\small\item\em Function for finding indexes of next field. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{PPHP_8c_abd49dcdf8852244e4323566838895f26}{PPHP\+\_\+key\+\_\+val\+\_\+insert2}} (char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size, char \texorpdfstring{$\ast$}{*}unprocessed, char keys\mbox{[}$\,$\mbox{]}\mbox{[}20\mbox{]}, char values\mbox{[}$\,$\mbox{]}\mbox{[}30\mbox{]}, int dict\+\_\+len)
+\begin{DoxyCompactList}\small\item\em Function for inserting values to coresponding fields. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{PPHP_8c_af8ba006388edf310cfc4d844e25d4518}\label{PPHP_8c_af8ba006388edf310cfc4d844e25d4518} 
+\index{PPHP.c@{PPHP.c}!find\_matches@{find\_matches}}
+\index{find\_matches@{find\_matches}!PPHP.c@{PPHP.c}}
+\doxysubsubsection{\texorpdfstring{find\_matches()}{find\_matches()}}
+{\footnotesize\ttfamily int find\+\_\+matches (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{struct matches\+\_\+struct \texorpdfstring{$\ast$}{*}}]{matches }\end{DoxyParamCaption})}
+
+
+
+Function for finding indexes of next field. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & pointer to null-\/terminated string\\
+\hline
+{\em matches} & pointer to matches\+\_\+struct where found indexes are stored \\
+\hline
+\end{DoxyParams}
+\Hypertarget{PPHP_8c_a093156555291f31123cdb27a4e279902}\label{PPHP_8c_a093156555291f31123cdb27a4e279902} 
+\index{PPHP.c@{PPHP.c}!PPHP\_first\_field\_insert@{PPHP\_first\_field\_insert}}
+\index{PPHP\_first\_field\_insert@{PPHP\_first\_field\_insert}!PPHP.c@{PPHP.c}}
+\doxysubsubsection{\texorpdfstring{PPHP\_first\_field\_insert()}{PPHP\_first\_field\_insert()}}
+{\footnotesize\ttfamily int PPHP\+\_\+first\+\_\+field\+\_\+insert (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{size\+\_\+t}]{buffer\+\_\+size,  }\item[{char \texorpdfstring{$\ast$}{*}}]{unprocessed,  }\item[{char \texorpdfstring{$\ast$}{*}}]{value }\end{DoxyParamCaption})}
+
+
+
+Function for simple single insert operations. 
+
+Function finds first field and replaces it with given value
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & space for processed text\\
+\hline
+{\em buffer\+\_\+size} & size of buffer space\\
+\hline
+{\em unprocessed} & char pointer to unprocessed text\\
+\hline
+{\em value} & char pointer to value which should be inserted\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if no field found 
+\end{DoxyReturn}
+\Hypertarget{PPHP_8c_a5c8251ca76c9ae902de006dc3bfd352a}\label{PPHP_8c_a5c8251ca76c9ae902de006dc3bfd352a} 
+\index{PPHP.c@{PPHP.c}!PPHP\_key\_val\_insert@{PPHP\_key\_val\_insert}}
+\index{PPHP\_key\_val\_insert@{PPHP\_key\_val\_insert}!PPHP.c@{PPHP.c}}
+\doxysubsubsection{\texorpdfstring{PPHP\_key\_val\_insert()}{PPHP\_key\_val\_insert()}}
+{\footnotesize\ttfamily int PPHP\+\_\+key\+\_\+val\+\_\+insert (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{size\+\_\+t}]{buffer\+\_\+size,  }\item[{char \texorpdfstring{$\ast$}{*}}]{unprocessed,  }\item[{char}]{keys\mbox{[}$\,$\mbox{]}\mbox{[}20\mbox{]},  }\item[{char}]{values\mbox{[}$\,$\mbox{]}\mbox{[}30\mbox{]},  }\item[{int}]{dict\+\_\+len }\end{DoxyParamCaption})}
+
+
+
+Function for inserting values to coresponding fields. 
+
+Functions seeks for fields, then finds variable inside and checks if it\textquotesingle{}s known. If so, inserts corresponding value from values.
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & space for processed text\\
+\hline
+{\em buffer\+\_\+size} & size of buffer space\\
+\hline
+{\em unproessed} & char pointer to unprocessed text\\
+\hline
+{\em keys} & list of char arrays containing keys to be searched for inside fields. Assuming keys are not longer than 20 characters.\\
+\hline
+{\em values} & list of char arrays containg values with indexes corresponding with keys. Assuming the values are not longer then 30 characters\\
+\hline
+{\em dict\+\_\+len} & number of keys and values\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if unknown variable found. 
+\end{DoxyReturn}
+\Hypertarget{PPHP_8c_abd49dcdf8852244e4323566838895f26}\label{PPHP_8c_abd49dcdf8852244e4323566838895f26} 
+\index{PPHP.c@{PPHP.c}!PPHP\_key\_val\_insert2@{PPHP\_key\_val\_insert2}}
+\index{PPHP\_key\_val\_insert2@{PPHP\_key\_val\_insert2}!PPHP.c@{PPHP.c}}
+\doxysubsubsection{\texorpdfstring{PPHP\_key\_val\_insert2()}{PPHP\_key\_val\_insert2()}}
+{\footnotesize\ttfamily int PPHP\+\_\+key\+\_\+val\+\_\+insert2 (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{size\+\_\+t}]{buffer\+\_\+size,  }\item[{char \texorpdfstring{$\ast$}{*}}]{unprocessed,  }\item[{char}]{keys\mbox{[}$\,$\mbox{]}\mbox{[}20\mbox{]},  }\item[{char}]{values\mbox{[}$\,$\mbox{]}\mbox{[}30\mbox{]},  }\item[{int}]{dict\+\_\+len }\end{DoxyParamCaption})}
+
+
+
+Function for inserting values to coresponding fields. 
+
+Functions seeks for fields, then finds variable inside and checks if it\textquotesingle{}s known. If so, inserts corresponding value from values. Version 2 does not use regex so its less resource-\/hungry.
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & space for processed text\\
+\hline
+{\em buffer\+\_\+size} & size of buffer space\\
+\hline
+{\em unproessed} & char pointer to unprocessed text\\
+\hline
+{\em keys} & list of char arrays containing keys to be searched for inside fields. Assuming keys are not longer than 20 characters.\\
+\hline
+{\em values} & list of char arrays containg values with indexes corresponding with keys. Assuming the values are not longer then 30 characters\\
+\hline
+{\em dict\+\_\+len} & number of keys and values\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if unknown variable found. 
+\end{DoxyReturn}
+\Hypertarget{PPHP_8c_a550d215e2ae99d6eb72d9fe6811f2502}\label{PPHP_8c_a550d215e2ae99d6eb72d9fe6811f2502} 
+\index{PPHP.c@{PPHP.c}!PPHP\_var\_field\_insert@{PPHP\_var\_field\_insert}}
+\index{PPHP\_var\_field\_insert@{PPHP\_var\_field\_insert}!PPHP.c@{PPHP.c}}
+\doxysubsubsection{\texorpdfstring{PPHP\_var\_field\_insert()}{PPHP\_var\_field\_insert()}}
+{\footnotesize\ttfamily int PPHP\+\_\+var\+\_\+field\+\_\+insert (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{size\+\_\+t}]{buffer\+\_\+size,  }\item[{char \texorpdfstring{$\ast$}{*}}]{unprocessed,  }\item[{char \texorpdfstring{$\ast$}{*}}]{variable,  }\item[{char \texorpdfstring{$\ast$}{*}}]{value }\end{DoxyParamCaption})}
+
+
+
+Function for insert operation based on variable. 
+
+Function finds first field with variable that matches param "{}variable"{}
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & space for processed text\\
+\hline
+{\em buffer\+\_\+size} & size of buffer\+\_\+space\\
+\hline
+{\em unprocessed} & char pointer to unprocessed text\\
+\hline
+{\em variable} & char pointer to variable of field to be replaced\\
+\hline
+{\em value} & char pointer to value which should be inserted\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if no field found 
+\end{DoxyReturn}

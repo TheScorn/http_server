@@ -1,0 +1,198 @@
+\doxysection{db\+\_\+interface.\+c File Reference}
+\hypertarget{db__interface_8c}{}\label{db__interface_8c}\index{db\_interface.c@{db\_interface.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}sqlite3.\+h"{}}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for db\+\_\+interface.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{db__interface_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{db__interface_8c_a39860c47e5b43c2beca653f106b0a966}{test\+\_\+con}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Function for testing db connection. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_a6758028f8aff5f9f80a4dbd9ea441698}{get\+\_\+file\+\_\+info}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}filename, struct file\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}file\+\_\+info)
+\begin{DoxyCompactList}\small\item\em Function for accquiring info aboute file from data base. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_abc8acf5184f9e456b8dbca1de692ac72}{authenticate}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}login, char \texorpdfstring{$\ast$}{*}password, int \texorpdfstring{$\ast$}{*}user\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Simple function for authentication. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_acfb6d1547596f682b63ca151526a1887}{save\+\_\+session\+\_\+id}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}session\+\_\+id, int user\+\_\+id, time\+\_\+t expiry)
+\begin{DoxyCompactList}\small\item\em Function for saving new session id in db. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_a163bef507086698e2141d60d1e46077e}{authorize}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}session\+\_\+id, struct client\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}client\+\_\+info)
+\begin{DoxyCompactList}\small\item\em Authorizing function. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_aca81d1523a0a2bbd10155d4126553677}{authorize\+\_\+\+NAS}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}session\+\_\+id, struct client\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}client\+\_\+info)
+\begin{DoxyCompactList}\small\item\em Authorizing function with NAS info retrieving. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_a2db30ef1af66b9534e91b4a4d9e849bb}{drop\+\_\+all\+\_\+sessions}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em function for dropping all sessions stored \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{db__interface_8c_ade293a92eea09dcf42a3f5be123f044d}{drop\+\_\+session}} (char \texorpdfstring{$\ast$}{*}db\+\_\+path, char \texorpdfstring{$\ast$}{*}sesion\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Function for dropping specific session. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{db__interface_8c_abc8acf5184f9e456b8dbca1de692ac72}\label{db__interface_8c_abc8acf5184f9e456b8dbca1de692ac72} 
+\index{db\_interface.c@{db\_interface.c}!authenticate@{authenticate}}
+\index{authenticate@{authenticate}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{authenticate()}{authenticate()}}
+{\footnotesize\ttfamily int authenticate (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{login,  }\item[{char \texorpdfstring{$\ast$}{*}}]{password,  }\item[{int \texorpdfstring{$\ast$}{*}}]{user\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Simple function for authentication. 
+
+Function establishes connection to database. Finds user with given login, compares passwords and returns integer depending on the outcome.
+
+
+\begin{DoxyParams}{Parameters}
+{\em login} & pointer to char list with login\\
+\hline
+{\em password} & pointer to char list with password\\
+\hline
+{\em user\+\_\+id} & pointer to int where id of user with given credential is stored\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if authentication correct, -\/1 if no database found, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if no user found, -\/5 if execution failed, -\/6 if password incorrect. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_a163bef507086698e2141d60d1e46077e}\label{db__interface_8c_a163bef507086698e2141d60d1e46077e} 
+\index{db\_interface.c@{db\_interface.c}!authorize@{authorize}}
+\index{authorize@{authorize}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{authorize()}{authorize()}}
+{\footnotesize\ttfamily int authorize (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{session\+\_\+id,  }\item[{struct client\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}}]{client\+\_\+info }\end{DoxyParamCaption})}
+
+
+
+Authorizing function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em session\+\_\+id} & pointer to char list containing sesion\+\_\+id\\
+\hline
+{\em client\+\_\+info} & client info struct for retrieving username and his permissions\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if authorization successful, -\/1 if database could not be opened, -\/2 if select query execution failed, -\/3 if bind failed. -\/4 if givent session\+\_\+id not found, -\/5 if token expired. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_aca81d1523a0a2bbd10155d4126553677}\label{db__interface_8c_aca81d1523a0a2bbd10155d4126553677} 
+\index{db\_interface.c@{db\_interface.c}!authorize\_NAS@{authorize\_NAS}}
+\index{authorize\_NAS@{authorize\_NAS}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{authorize\_NAS()}{authorize\_NAS()}}
+{\footnotesize\ttfamily int authorize\+\_\+\+NAS (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{session\+\_\+id,  }\item[{struct client\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}}]{client\+\_\+info }\end{DoxyParamCaption})}
+
+
+
+Authorizing function with NAS info retrieving. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em session\+\_\+id} & pointer to null-\/terminated string with session\+\_\+id\\
+\hline
+{\em client\+\_\+info} & pointer to client\+\_\+info\+\_\+struct where user info from db will be stored\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if db could not be opened, -\/2 if select query execution failed, -\/3 if bind failed, -\/4 if session\+\_\+id not found in db, -\/5 if token is expired. Function returns 1 if user authorized successfuly, but no NAS login info was found. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_a2db30ef1af66b9534e91b4a4d9e849bb}\label{db__interface_8c_a2db30ef1af66b9534e91b4a4d9e849bb} 
+\index{db\_interface.c@{db\_interface.c}!drop\_all\_sessions@{drop\_all\_sessions}}
+\index{drop\_all\_sessions@{drop\_all\_sessions}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{drop\_all\_sessions()}{drop\_all\_sessions()}}
+{\footnotesize\ttfamily int drop\+\_\+all\+\_\+sessions (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+function for dropping all sessions stored 
+
+Function connects to database and drops all records from "{}\+Sessions"{}. Usecase -\/ closing the server
+
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if database could not be opened, -\/2 if statement execution unsuccessful. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_ade293a92eea09dcf42a3f5be123f044d}\label{db__interface_8c_ade293a92eea09dcf42a3f5be123f044d} 
+\index{db\_interface.c@{db\_interface.c}!drop\_session@{drop\_session}}
+\index{drop\_session@{drop\_session}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{drop\_session()}{drop\_session()}}
+{\footnotesize\ttfamily int drop\+\_\+session (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{sesion\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Function for dropping specific session. 
+
+Function drops session selected by session\+\_\+id from database.
+
+
+\begin{DoxyParams}{Parameters}
+{\em session\+\_\+id} & char pointer to null-\/terminated string containing session id\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution succesful, -\/1 if database could not be opened, -\/2 if statement execution unsuccessful, -\/3 if no row deleted, -\/4 if more then one row deleted. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_a6758028f8aff5f9f80a4dbd9ea441698}\label{db__interface_8c_a6758028f8aff5f9f80a4dbd9ea441698} 
+\index{db\_interface.c@{db\_interface.c}!get\_file\_info@{get\_file\_info}}
+\index{get\_file\_info@{get\_file\_info}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{get\_file\_info()}{get\_file\_info()}}
+{\footnotesize\ttfamily int get\+\_\+file\+\_\+info (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{struct file\+\_\+info\+\_\+struct \texorpdfstring{$\ast$}{*}}]{file\+\_\+info }\end{DoxyParamCaption})}
+
+
+
+Function for accquiring info aboute file from data base. 
+
+Function(\+WILL BE) using connector to receive data from data base. It will connect file to its zone, then return required information.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Name of the file in data base.\\
+\hline
+{\em page\+\_\+info} & Struct to be updated by the function.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if file was found, -\/1 if no db found, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if no file found. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_acfb6d1547596f682b63ca151526a1887}\label{db__interface_8c_acfb6d1547596f682b63ca151526a1887} 
+\index{db\_interface.c@{db\_interface.c}!save\_session\_id@{save\_session\_id}}
+\index{save\_session\_id@{save\_session\_id}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{save\_session\_id()}{save\_session\_id()}}
+{\footnotesize\ttfamily int save\+\_\+session\+\_\+id (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path,  }\item[{char \texorpdfstring{$\ast$}{*}}]{session\+\_\+id,  }\item[{int}]{user\+\_\+id,  }\item[{time\+\_\+t}]{expiry }\end{DoxyParamCaption})}
+
+
+
+Function for saving new session id in db. 
+
+Function saves generated token with corresponding username
+
+
+\begin{DoxyParams}{Parameters}
+{\em token} & pointer to char list representing session id\\
+\hline
+{\em user\+\_\+id} & integer carrying user\+\_\+id\\
+\hline
+{\em expiry} & int representing time when token expires\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if database could not be opened, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if execution failed. 
+\end{DoxyReturn}
+\Hypertarget{db__interface_8c_a39860c47e5b43c2beca653f106b0a966}\label{db__interface_8c_a39860c47e5b43c2beca653f106b0a966} 
+\index{db\_interface.c@{db\_interface.c}!test\_con@{test\_con}}
+\index{test\_con@{test\_con}!db\_interface.c@{db\_interface.c}}
+\doxysubsubsection{\texorpdfstring{test\_con()}{test\_con()}}
+{\footnotesize\ttfamily int test\+\_\+con (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Function for testing db connection. 
+
+Function tests if database is available. Checks if all tables are in place.
+
+\begin{DoxyReturn}{Returns}
+0 if connection is successful, 
+\end{DoxyReturn}

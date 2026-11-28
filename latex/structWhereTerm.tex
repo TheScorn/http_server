@@ -1,0 +1,66 @@
+\doxysection{Where\+Term Struct Reference}
+\hypertarget{structWhereTerm}{}\label{structWhereTerm}\index{WhereTerm@{WhereTerm}}
+
+
+Collaboration diagram for Where\+Term\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structWhereTerm__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structWhereTerm_af5ec32fe3a2e4623c900cb91aa86bc9d}\label{structWhereTerm_af5ec32fe3a2e4623c900cb91aa86bc9d} 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Expr}
+\item 
+\Hypertarget{structWhereTerm_a1fb0a9ede5a12d6d2f7886431b348fb3}\label{structWhereTerm_a1fb0a9ede5a12d6d2f7886431b348fb3} 
+\mbox{\hyperlink{structWhereClause}{Where\+Clause}} \texorpdfstring{$\ast$}{*} {\bfseries p\+WC}
+\item 
+\Hypertarget{structWhereTerm_a6e6c9c0c1b959f0f4d30a8a00ac4eeec}\label{structWhereTerm_a6e6c9c0c1b959f0f4d30a8a00ac4eeec} 
+Log\+Est {\bfseries truth\+Prob}
+\item 
+\Hypertarget{structWhereTerm_a979984e12baf58f3661cb82d619a0786}\label{structWhereTerm_a979984e12baf58f3661cb82d619a0786} 
+u16 {\bfseries wt\+Flags}
+\item 
+\Hypertarget{structWhereTerm_af0b4817bee491fa1ee69a87d8ff580c5}\label{structWhereTerm_af0b4817bee491fa1ee69a87d8ff580c5} 
+u16 {\bfseries e\+Operator}
+\item 
+\Hypertarget{structWhereTerm_af83cf7bae7760b9b1ca398338a35c32a}\label{structWhereTerm_af83cf7bae7760b9b1ca398338a35c32a} 
+u8 {\bfseries n\+Child}
+\item 
+\Hypertarget{structWhereTerm_abe8cd628313f30428729ca6b6b05899b}\label{structWhereTerm_abe8cd628313f30428729ca6b6b05899b} 
+u8 {\bfseries e\+Match\+Op}
+\item 
+\Hypertarget{structWhereTerm_aa45e0b271713e429fbeba433941d2e22}\label{structWhereTerm_aa45e0b271713e429fbeba433941d2e22} 
+int {\bfseries i\+Parent}
+\item 
+\Hypertarget{structWhereTerm_a82bb97ef4285d75b1b9c4fcd2025aaf7}\label{structWhereTerm_a82bb97ef4285d75b1b9c4fcd2025aaf7} 
+int {\bfseries left\+Cursor}
+\item 
+\Hypertarget{structWhereTerm_a697991780cac9df80e9b471eade8da53}\label{structWhereTerm_a697991780cac9df80e9b471eade8da53} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>struct \{\\
+\>\>int {\bfseries leftColumn}\\
+\>\>int {\bfseries iField}\\
+\>\} {\bfseries x}\\
+\>\mbox{\hyperlink{structWhereOrInfo}{WhereOrInfo}} \texorpdfstring{$\ast$}{*} {\bfseries pOrInfo}\\
+\>\mbox{\hyperlink{structWhereAndInfo}{WhereAndInfo}} \texorpdfstring{$\ast$}{*} {\bfseries pAndInfo}\\
+\} {\bfseries u}\\
+
+\end{tabbing}\item 
+\Hypertarget{structWhereTerm_a1274011fa1ef0639284b7944f4570e67}\label{structWhereTerm_a1274011fa1ef0639284b7944f4570e67} 
+Bitmask {\bfseries prereq\+Right}
+\item 
+\Hypertarget{structWhereTerm_a49b700336b005067352366cfc40de07f}\label{structWhereTerm_a49b700336b005067352366cfc40de07f} 
+Bitmask {\bfseries prereq\+All}
+\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

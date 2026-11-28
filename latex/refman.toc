@@ -1,0 +1,107 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\contentsline {chapter}{\numberline {1}File Index}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}File List}{1}{section.1.1}%
+\contentsline {chapter}{\numberline {2}File Documentation}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}argument\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}handler.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{3}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Function Documentation}{3}{subsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.1.1}handle\_arguments()}{3}{subsubsection.2.1.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.1.2}verify\_int()}{4}{subsubsection.2.1.1.2}%
+\contentsline {section}{\numberline {2.2}db\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}interface.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{4}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Function Documentation}{5}{subsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.1.1}authenticate()}{5}{subsubsection.2.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.2.1.2}authorize()}{5}{subsubsection.2.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.2.1.3}authorize\_NAS()}{6}{subsubsection.2.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.2.1.4}drop\_all\_sessions()}{6}{subsubsection.2.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.2.1.5}drop\_session()}{6}{subsubsection.2.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.2.1.6}get\_file\_info()}{7}{subsubsection.2.2.1.6}%
+\contentsline {subsubsection}{\numberline {2.2.1.7}save\_session\_id()}{7}{subsubsection.2.2.1.7}%
+\contentsline {subsubsection}{\numberline {2.2.1.8}test\_con()}{8}{subsubsection.2.2.1.8}%
+\contentsline {section}{\numberline {2.3}helper\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}functions.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{8}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Macro Definition Documentation}{9}{subsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.1.1}\_GNU\_SOURCE}{9}{subsubsection.2.3.1.1}%
+\contentsline {subsection}{\numberline {2.3.2}Function Documentation}{9}{subsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.1}case\_insensitive\_compare()}{9}{subsubsection.2.3.2.1}%
+\contentsline {subsubsection}{\numberline {2.3.2.2}generate\_session\_id()}{9}{subsubsection.2.3.2.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.3}get\_file\_case\_insensitive()}{10}{subsubsection.2.3.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.2.4}get\_file\_extension()}{10}{subsubsection.2.3.2.4}%
+\contentsline {subsubsection}{\numberline {2.3.2.5}get\_mime\_type()}{10}{subsubsection.2.3.2.5}%
+\contentsline {subsubsection}{\numberline {2.3.2.6}get\_password()}{10}{subsubsection.2.3.2.6}%
+\contentsline {subsubsection}{\numberline {2.3.2.7}get\_username()}{11}{subsubsection.2.3.2.7}%
+\contentsline {subsubsection}{\numberline {2.3.2.8}last\_occurence()}{11}{subsubsection.2.3.2.8}%
+\contentsline {subsubsection}{\numberline {2.3.2.9}url\_decode()}{11}{subsubsection.2.3.2.9}%
+\contentsline {section}{\numberline {2.4}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}build\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}response.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{13}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Function Documentation}{13}{subsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.1.1}add\_response\_header()}{13}{subsubsection.2.4.1.1}%
+\contentsline {subsubsection}{\numberline {2.4.1.2}build\_http\_response()}{14}{subsubsection.2.4.1.2}%
+\contentsline {subsubsection}{\numberline {2.4.1.3}load\_file()}{14}{subsubsection.2.4.1.3}%
+\contentsline {section}{\numberline {2.5}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}functions.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{15}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Function Documentation}{16}{subsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.1.1}http\_current\_time()}{16}{subsubsection.2.5.1.1}%
+\contentsline {subsubsection}{\numberline {2.5.1.2}send\_http\_200\_OK()}{16}{subsubsection.2.5.1.2}%
+\contentsline {subsubsection}{\numberline {2.5.1.3}send\_http\_200\_OK\_set\_cookie()}{16}{subsubsection.2.5.1.3}%
+\contentsline {subsubsection}{\numberline {2.5.1.4}send\_http\_201\_Created()}{17}{subsubsection.2.5.1.4}%
+\contentsline {subsubsection}{\numberline {2.5.1.5}send\_http\_302\_Found\_login()}{17}{subsubsection.2.5.1.5}%
+\contentsline {subsubsection}{\numberline {2.5.1.6}send\_http\_302\_Found\_main()}{17}{subsubsection.2.5.1.6}%
+\contentsline {subsubsection}{\numberline {2.5.1.7}send\_http\_400\_Bad\_Request()}{18}{subsubsection.2.5.1.7}%
+\contentsline {subsubsection}{\numberline {2.5.1.8}send\_http\_401\_Unauthorized()}{18}{subsubsection.2.5.1.8}%
+\contentsline {subsubsection}{\numberline {2.5.1.9}send\_http\_403\_Forbidden()}{18}{subsubsection.2.5.1.9}%
+\contentsline {subsubsection}{\numberline {2.5.1.10}send\_http\_404\_Not\_Found()}{19}{subsubsection.2.5.1.10}%
+\contentsline {subsubsection}{\numberline {2.5.1.11}send\_http\_414\_Request\_URI\_Too\_Long()}{19}{subsubsection.2.5.1.11}%
+\contentsline {subsubsection}{\numberline {2.5.1.12}send\_http\_500\_Internal\_Server\_Error()}{19}{subsubsection.2.5.1.12}%
+\contentsline {subsubsection}{\numberline {2.5.1.13}send\_http\_502\_Bad\_Gateway()}{20}{subsubsection.2.5.1.13}%
+\contentsline {subsubsection}{\numberline {2.5.1.14}send\_http\_503\_Service\_Unavailable()}{20}{subsubsection.2.5.1.14}%
+\contentsline {subsubsection}{\numberline {2.5.1.15}send\_routine()}{21}{subsubsection.2.5.1.15}%
+\contentsline {section}{\numberline {2.6}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}get.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{21}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Function Documentation}{21}{subsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.1.1}http\_get\_routine()}{21}{subsubsection.2.6.1.1}%
+\contentsline {section}{\numberline {2.7}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}handler.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{22}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Function Documentation}{23}{subsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.1.1}handle\_client()}{23}{subsubsection.2.7.1.1}%
+\contentsline {section}{\numberline {2.8}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}login.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{23}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Function Documentation}{24}{subsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.1.1}http\_login\_routine()}{24}{subsubsection.2.8.1.1}%
+\contentsline {section}{\numberline {2.9}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}logout.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{24}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}Function Documentation}{25}{subsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.1.1}http\_logout\_routine()}{25}{subsubsection.2.9.1.1}%
+\contentsline {section}{\numberline {2.10}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}NAS.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{25}{section.2.10}%
+\contentsline {subsection}{\numberline {2.10.1}Function Documentation}{26}{subsection.2.10.1}%
+\contentsline {subsubsection}{\numberline {2.10.1.1}http\_NAS\_routine()}{26}{subsubsection.2.10.1.1}%
+\contentsline {section}{\numberline {2.11}http\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}server.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{26}{section.2.11}%
+\contentsline {subsection}{\numberline {2.11.1}Macro Definition Documentation}{27}{subsection.2.11.1}%
+\contentsline {subsubsection}{\numberline {2.11.1.1}\_POSIX\_C\_SOURCE}{27}{subsubsection.2.11.1.1}%
+\contentsline {subsection}{\numberline {2.11.2}Function Documentation}{27}{subsection.2.11.2}%
+\contentsline {subsubsection}{\numberline {2.11.2.1}main()}{27}{subsubsection.2.11.2.1}%
+\contentsline {section}{\numberline {2.12}NAS\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}API.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{27}{section.2.12}%
+\contentsline {subsection}{\numberline {2.12.1}Function Documentation}{29}{subsection.2.12.1}%
+\contentsline {subsubsection}{\numberline {2.12.1.1}add\_prefix()}{29}{subsubsection.2.12.1.1}%
+\contentsline {subsubsection}{\numberline {2.12.1.2}convert()}{29}{subsubsection.2.12.1.2}%
+\contentsline {subsubsection}{\numberline {2.12.1.3}DEL\_routine()}{29}{subsubsection.2.12.1.3}%
+\contentsline {subsubsection}{\numberline {2.12.1.4}get\_int\_len()}{30}{subsubsection.2.12.1.4}%
+\contentsline {subsubsection}{\numberline {2.12.1.5}LIST\_routine()}{30}{subsubsection.2.12.1.5}%
+\contentsline {subsubsection}{\numberline {2.12.1.6}LIST\_to\_json()}{31}{subsubsection.2.12.1.6}%
+\contentsline {subsubsection}{\numberline {2.12.1.7}LOGINTEST\_routine()}{31}{subsubsection.2.12.1.7}%
+\contentsline {subsubsection}{\numberline {2.12.1.8}MKDIR\_routine()}{31}{subsubsection.2.12.1.8}%
+\contentsline {subsubsection}{\numberline {2.12.1.9}pre\_GET\_routine\_acc()}{32}{subsubsection.2.12.1.9}%
+\contentsline {subsubsection}{\numberline {2.12.1.10}pre\_PUT\_routine()}{33}{subsubsection.2.12.1.10}%
+\contentsline {subsubsection}{\numberline {2.12.1.11}recv\_convert\_prefix()}{33}{subsubsection.2.12.1.11}%
+\contentsline {subsubsection}{\numberline {2.12.1.12}recv\_message()}{34}{subsubsection.2.12.1.12}%
+\contentsline {subsubsection}{\numberline {2.12.1.13}send\_ACCEPT()}{34}{subsubsection.2.12.1.13}%
+\contentsline {subsubsection}{\numberline {2.12.1.14}send\_ACK()}{35}{subsubsection.2.12.1.14}%
+\contentsline {subsubsection}{\numberline {2.12.1.15}send\_DEL()}{35}{subsubsection.2.12.1.15}%
+\contentsline {subsubsection}{\numberline {2.12.1.16}send\_GET()}{35}{subsubsection.2.12.1.16}%
+\contentsline {subsubsection}{\numberline {2.12.1.17}send\_LIST()}{36}{subsubsection.2.12.1.17}%
+\contentsline {subsubsection}{\numberline {2.12.1.18}send\_LOGINTEST()}{36}{subsubsection.2.12.1.18}%
+\contentsline {subsubsection}{\numberline {2.12.1.19}send\_MKDIR()}{37}{subsubsection.2.12.1.19}%
+\contentsline {subsubsection}{\numberline {2.12.1.20}send\_PUT()}{37}{subsubsection.2.12.1.20}%
+\contentsline {subsubsection}{\numberline {2.12.1.21}send\_REFUSE()}{37}{subsubsection.2.12.1.21}%
+\contentsline {subsubsection}{\numberline {2.12.1.22}send\_TEST()}{38}{subsubsection.2.12.1.22}%
+\contentsline {subsubsection}{\numberline {2.12.1.23}test\_NAS\_connection()}{38}{subsubsection.2.12.1.23}%
+\contentsline {subsubsection}{\numberline {2.12.1.24}TEST\_routine()}{38}{subsubsection.2.12.1.24}%
+\contentsline {section}{\numberline {2.13}PPHP.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{40}{section.2.13}%
+\contentsline {subsection}{\numberline {2.13.1}Function Documentation}{40}{subsection.2.13.1}%
+\contentsline {subsubsection}{\numberline {2.13.1.1}find\_matches()}{40}{subsubsection.2.13.1.1}%
+\contentsline {subsubsection}{\numberline {2.13.1.2}PPHP\_first\_field\_insert()}{41}{subsubsection.2.13.1.2}%
+\contentsline {subsubsection}{\numberline {2.13.1.3}PPHP\_key\_val\_insert()}{41}{subsubsection.2.13.1.3}%
+\contentsline {subsubsection}{\numberline {2.13.1.4}PPHP\_key\_val\_insert2()}{42}{subsubsection.2.13.1.4}%
+\contentsline {subsubsection}{\numberline {2.13.1.5}PPHP\_var\_field\_insert()}{42}{subsubsection.2.13.1.5}%
+\contentsline {chapter}{Index}{45}{section*.29}%

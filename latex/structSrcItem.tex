@@ -1,0 +1,100 @@
+\doxysection{Src\+Item Struct Reference}
+\hypertarget{structSrcItem}{}\label{structSrcItem}\index{SrcItem@{SrcItem}}
+
+
+Collaboration diagram for Src\+Item\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structSrcItem__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structSrcItem_a8f8be9c45763fefeebd92acf8702d640}\label{structSrcItem_a8f8be9c45763fefeebd92acf8702d640} 
+char \texorpdfstring{$\ast$}{*} {\bfseries z\+Name}
+\item 
+\Hypertarget{structSrcItem_a88defa197cbf16068887c2a316aa850b}\label{structSrcItem_a88defa197cbf16068887c2a316aa850b} 
+char \texorpdfstring{$\ast$}{*} {\bfseries z\+Alias}
+\item 
+\Hypertarget{structSrcItem_a18979c51016bcea1fc71aca9da1bb190}\label{structSrcItem_a18979c51016bcea1fc71aca9da1bb190} 
+\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} {\bfseries p\+STab}
+\item 
+\Hypertarget{structSrcItem_a4e35de588ca3a52733b2352c2fbef71a}\label{structSrcItem_a4e35de588ca3a52733b2352c2fbef71a} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>u8 {\bfseries jointype}\\
+\>unsigned {\bfseries notIndexed}:1\\
+\>unsigned {\bfseries isIndexedBy}:1\\
+\>unsigned {\bfseries isSubquery}:1\\
+\>unsigned {\bfseries isTabFunc}:1\\
+\>unsigned {\bfseries isCorrelated}:1\\
+\>unsigned {\bfseries isMaterialized}:1\\
+\>unsigned {\bfseries viaCoroutine}:1\\
+\>unsigned {\bfseries isRecursive}:1\\
+\>unsigned {\bfseries fromDDL}:1\\
+\>unsigned {\bfseries isCte}:1\\
+\>unsigned {\bfseries notCte}:1\\
+\>unsigned {\bfseries isUsing}:1\\
+\>unsigned {\bfseries isOn}:1\\
+\>unsigned {\bfseries isSynthUsing}:1\\
+\>unsigned {\bfseries isNestedFrom}:1\\
+\>unsigned {\bfseries rowidUsed}:1\\
+\>unsigned {\bfseries fixedSchema}:1\\
+\>unsigned {\bfseries hadSchema}:1\\
+\>unsigned {\bfseries fromExists}:1\\
+\} {\bfseries fg}\\
+
+\end{tabbing}\item 
+\Hypertarget{structSrcItem_a6d54c09f58c35057b41d9091dbb2e64f}\label{structSrcItem_a6d54c09f58c35057b41d9091dbb2e64f} 
+int {\bfseries i\+Cursor}
+\item 
+\Hypertarget{structSrcItem_a95cc4352dae584c5abeaf28c5dbdc6bf}\label{structSrcItem_a95cc4352dae584c5abeaf28c5dbdc6bf} 
+Bitmask {\bfseries col\+Used}
+\item 
+\Hypertarget{structSrcItem_a396767a9099f787d0664636b3958a31e}\label{structSrcItem_a396767a9099f787d0664636b3958a31e} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>char \texorpdfstring{$\ast$}{*} {\bfseries zIndexedBy}\\
+\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} {\bfseries pFuncArg}\\
+\>u32 {\bfseries nRow}\\
+\} {\bfseries u1}\\
+
+\end{tabbing}\item 
+\Hypertarget{structSrcItem_aad9c44063a88eb3e1a1f95ceb4a57a15}\label{structSrcItem_aad9c44063a88eb3e1a1f95ceb4a57a15} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structIndex}{Index}} \texorpdfstring{$\ast$}{*} {\bfseries pIBIndex}\\
+\>\mbox{\hyperlink{structCteUse}{CteUse}} \texorpdfstring{$\ast$}{*} {\bfseries pCteUse}\\
+\} {\bfseries u2}\\
+
+\end{tabbing}\item 
+\Hypertarget{structSrcItem_ab2f51bb939d606b05a8a06de42e20ad3}\label{structSrcItem_ab2f51bb939d606b05a8a06de42e20ad3} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} {\bfseries pOn}\\
+\>\mbox{\hyperlink{structIdList}{IdList}} \texorpdfstring{$\ast$}{*} {\bfseries pUsing}\\
+\} {\bfseries u3}\\
+
+\end{tabbing}\item 
+\Hypertarget{structSrcItem_a6fef44b5ddcc12fb9fed73150dd6842d}\label{structSrcItem_a6fef44b5ddcc12fb9fed73150dd6842d} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structSchema}{Schema}} \texorpdfstring{$\ast$}{*} {\bfseries pSchema}\\
+\>char \texorpdfstring{$\ast$}{*} {\bfseries zDatabase}\\
+\>\mbox{\hyperlink{structSubquery}{Subquery}} \texorpdfstring{$\ast$}{*} {\bfseries pSubq}\\
+\} {\bfseries u4}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

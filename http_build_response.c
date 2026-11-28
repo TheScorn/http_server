@@ -73,6 +73,7 @@ int add_response_header(char* raw, const char* file_ext, char** processed) {
                                         "Date: %s\r\n"
                                         "Content-Type: %s\r\n"
                                         "Content-Length: %zu\r\n"
+                                        "Connection: close\r\n"
                                         "\r\n", date, mime_type, raw_len);
     
     
@@ -112,6 +113,8 @@ int build_http_response(const char *file_path, const char *file_ext, char **resp
                 "HTTP/1.1 404 Not Found\r\n"
                 "Date: %s\r\n"
                 "Content-Type: text/plain\r\n"
+                "Content-Length: 13\r\n"
+                "Connection: close\r\n"
                 "404 Not Found", date);
         return -1; //jeśli plik jest w bazie danych ale nie można go z jakiegoś powodu otworzyć.
     }

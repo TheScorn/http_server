@@ -1,0 +1,38 @@
+\doxysection{PPHP.\+h}
+\hypertarget{PPHP_8h_source}{}\label{PPHP_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#ifndef\ PPHP\_HEADER}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ PPHP\_HEADER}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmatches__struct}{matches\_struct}}\ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keywordtype}{char}*\ outer\_start;}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{char}*\ inner\_start;}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keywordtype}{char}*\ inner\_end;}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{char}*\ outer\_end;}
+\DoxyCodeLine{00012\ \};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keywordtype}{int}\ PPHP\_first\_field\_insert(\textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ buffer\_size,\ \textcolor{keywordtype}{char}*\ unprocessed,\ \textcolor{keywordtype}{char}*\ value);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{int}\ PPHP\_var\_field\_insert(\textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ buffer\_size,\ \textcolor{keywordtype}{char}*\ unprocessed,\ \textcolor{keywordtype}{char}*\ variable,\ \textcolor{keywordtype}{char}*\ value);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{int}\ PPHP\_key\_val\_insert(\textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ buffer\_size,\ \textcolor{keywordtype}{char}*\ unprocessed,\ \textcolor{keywordtype}{char}\ keys[][20],\ \textcolor{keywordtype}{char}\ values[][30],\ \textcolor{keywordtype}{int}\ dict\_len);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{int}\ find\_matches(\textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structmatches__struct}{matches\_struct}}*\ matches);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{int}\ PPHP\_key\_val\_insert2(\textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ buffer\_size,\ \textcolor{keywordtype}{char}*\ unprocessed,\ \textcolor{keywordtype}{char}\ keys[][20],\ \textcolor{keywordtype}{char}\ values[][30],\ \textcolor{keywordtype}{int}\ dict\_len);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00030\ \}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

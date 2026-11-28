@@ -1,0 +1,92 @@
+\doxysection{Wal Struct Reference}
+\hypertarget{structWal}{}\label{structWal}\index{Wal@{Wal}}
+
+
+Collaboration diagram for Wal\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structWal__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structWal_a5431b060acbc998a7e3710587abaa11e}\label{structWal_a5431b060acbc998a7e3710587abaa11e} 
+\mbox{\hyperlink{structsqlite3__vfs}{sqlite3\+\_\+vfs}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Vfs}
+\item 
+\Hypertarget{structWal_a3a4d051c55228e554b36691c5095ed14}\label{structWal_a3a4d051c55228e554b36691c5095ed14} 
+\mbox{\hyperlink{structsqlite3__file}{sqlite3\+\_\+file}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Db\+Fd}
+\item 
+\Hypertarget{structWal_aea2a72ead42cfe57e3a6809e80884397}\label{structWal_aea2a72ead42cfe57e3a6809e80884397} 
+\mbox{\hyperlink{structsqlite3__file}{sqlite3\+\_\+file}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Wal\+Fd}
+\item 
+\Hypertarget{structWal_aae230a2317817739a5f08ebb28b644b0}\label{structWal_aae230a2317817739a5f08ebb28b644b0} 
+u32 {\bfseries i\+Callback}
+\item 
+\Hypertarget{structWal_a413f9f82c15d31627a2ed6eac9b6cc27}\label{structWal_a413f9f82c15d31627a2ed6eac9b6cc27} 
+i64 {\bfseries mx\+Wal\+Size}
+\item 
+\Hypertarget{structWal_ae3e69420adab92acd90dd7c03d37815f}\label{structWal_ae3e69420adab92acd90dd7c03d37815f} 
+int {\bfseries n\+Wi\+Data}
+\item 
+\Hypertarget{structWal_a901c02626270f4d51db89786e4994da9}\label{structWal_a901c02626270f4d51db89786e4994da9} 
+int {\bfseries sz\+First\+Block}
+\item 
+\Hypertarget{structWal_a2b0078e3adfd1fb21794561bb12bbfac}\label{structWal_a2b0078e3adfd1fb21794561bb12bbfac} 
+volatile u32 \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} {\bfseries ap\+Wi\+Data}
+\item 
+\Hypertarget{structWal_a771c3a8c81326babc7d623255a6034c5}\label{structWal_a771c3a8c81326babc7d623255a6034c5} 
+u32 {\bfseries sz\+Page}
+\item 
+\Hypertarget{structWal_a260550c859ac7224fbdad0586dca664a}\label{structWal_a260550c859ac7224fbdad0586dca664a} 
+i16 {\bfseries read\+Lock}
+\item 
+\Hypertarget{structWal_ac1382875f5fe049ccf09f1c2d370c429}\label{structWal_ac1382875f5fe049ccf09f1c2d370c429} 
+u8 {\bfseries sync\+Flags}
+\item 
+\Hypertarget{structWal_ada255c96ca65d9d8955bbf139af4e6f4}\label{structWal_ada255c96ca65d9d8955bbf139af4e6f4} 
+u8 {\bfseries exclusive\+Mode}
+\item 
+\Hypertarget{structWal_ad7f4ba84f07115b7ce3a6133479c9d24}\label{structWal_ad7f4ba84f07115b7ce3a6133479c9d24} 
+u8 {\bfseries write\+Lock}
+\item 
+\Hypertarget{structWal_a29153bfb37a9a32f1171e5c1d10994d2}\label{structWal_a29153bfb37a9a32f1171e5c1d10994d2} 
+u8 {\bfseries ckpt\+Lock}
+\item 
+\Hypertarget{structWal_a38f0810e34bdc89acdf27574473c0495}\label{structWal_a38f0810e34bdc89acdf27574473c0495} 
+u8 {\bfseries read\+Only}
+\item 
+\Hypertarget{structWal_a12870bbe7755271c94c3eb1fd0280c56}\label{structWal_a12870bbe7755271c94c3eb1fd0280c56} 
+u8 {\bfseries truncate\+On\+Commit}
+\item 
+\Hypertarget{structWal_ae3de9666170c103a835a2c767932d3f9}\label{structWal_ae3de9666170c103a835a2c767932d3f9} 
+u8 {\bfseries sync\+Header}
+\item 
+\Hypertarget{structWal_af10e79ca8fe617d7df706182ebdf7039}\label{structWal_af10e79ca8fe617d7df706182ebdf7039} 
+u8 {\bfseries pad\+To\+Sector\+Boundary}
+\item 
+\Hypertarget{structWal_a5f2961175582eb8c832263b88ca1ec55}\label{structWal_a5f2961175582eb8c832263b88ca1ec55} 
+u8 {\bfseries b\+Shm\+Unreliable}
+\item 
+\Hypertarget{structWal_adbeef9e632541fbf07c926652b165906}\label{structWal_adbeef9e632541fbf07c926652b165906} 
+\mbox{\hyperlink{structWalIndexHdr}{Wal\+Index\+Hdr}} {\bfseries hdr}
+\item 
+\Hypertarget{structWal_a8062e125a5a4393c34cd1d9758a82e74}\label{structWal_a8062e125a5a4393c34cd1d9758a82e74} 
+u32 {\bfseries min\+Frame}
+\item 
+\Hypertarget{structWal_a409c7d261a92893913e2e631974bf1aa}\label{structWal_a409c7d261a92893913e2e631974bf1aa} 
+u32 {\bfseries i\+Re\+Cksum}
+\item 
+\Hypertarget{structWal_ac54961758701702d67eaf3ce15c69ea5}\label{structWal_ac54961758701702d67eaf3ce15c69ea5} 
+const char \texorpdfstring{$\ast$}{*} {\bfseries z\+Wal\+Name}
+\item 
+\Hypertarget{structWal_a8fbe9b014342db76d8167b518b70acad}\label{structWal_a8fbe9b014342db76d8167b518b70acad} 
+u32 {\bfseries n\+Ckpt}
+\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

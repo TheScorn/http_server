@@ -5,8 +5,147 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdbool.h>
+#include <errno.h>
+#include <limits.h>
 
 //simple often used functions
+
+/**
+ * @brief Function for recieving requests
+ * 
+ * @param client_fd socket descriptor - connection should be established before using this function.
+ * 
+ * @param buffer char double pointer to where requests shall be stored
+ * 
+ * @param buffer_size number of bytes in the buffer.
+ * 
+ * @return 0 if execution successful, -1 if error occured in recvs,
+ * -2 if error occured in sends, -3, -4, -5 for errors in convert.
+ */
+int http_recv(int client_fd, char **buffer, int buffer_size) {
+
+    //odbieramy część.
+    //sprawdzamy czy przyszły już \r\n\r\n
+    //jeśli tak - sprawdzamy czy przyszedł Content length
+    //jeśli nie - uznajemy że cała wiadomość kończy się na \r\n\r\n
+    //jeśli tak to sprawdzamy czy mamy na to miejsce i odbieramy po \r\n\r\n jeszcze dokładnie tyle bajtów
+    //dodajemy \0
+    size_t bytes_recvd = 0;
+    char* headers_end;
+    while(true) {
+        ssize_t n = recv(client_fd, *buffer + bytes_recvd, buffer_size - bytes_recvd, 0);
+        if(n <= 0) {
+
+            return -1;
+        }
+
+        bytes_recvd += n;
+
+        //sprawdzamy czy już przyszły nagłówki
+        headers_end = strstr(*buffer, "\r\n\r\n");
+        if(headers_end != NULL) {
+            //nagłówki przyszły
+            //Sprawdzamy czy przyszło Content-Length
+            char* content_len_header = strstr(*buffer, "Content-Length: ");
+
+            
+
+            //Sprawdzamy czy przyszło Transfer-Encoding: chunked
+            char* trasfer_chunked = strstr(*buffer, "Transfer-Encoding: chunked");
+
+            if(content_len_header != NULL && trasfer_chunked != NULL) {
+                if(send_http_400_Bad_Request(client_fd, "Headers: \"Transfer-Encoding: chunked\" and \"Content-Length:\" found in one request.\n") != 0) {
+                    fprintf(stderr, "Error occured in http_recv while sending 400 Bad request");
+                    return -2;
+                }
+            }
+
+            if(content_len_header != NULL) {
+                //jeśli jest content len
+                //sprawdzamy ile ma mieć body
+                //odbieramy jeszcze tyle ile brakuje
+                //start liczby bajtów
+
+                content_len_header += 16;
+                char* len_end = strchr(content_len_header, '\r');
+
+                //jeśli nie ma \r po content-len to zgłaszamy zły request
+                if(len_end == NULL) {
+                    if(send_http_400_Bad_Request(client_fd, NULL) != 0) {
+                        fprintf(stderr, "Error occured in http_recv while sending 400 Bad request");
+                        return -2;
+                    }
+                }
+
+                size_t number_len = len_end - content_len_header;
+                char number[number_len + 1];
+                snprintf(number, sizeof(char) * (number_len + 1), "%s", content_len_header);
+
+
+                char* end;
+
+                size_t content_len = strtoul(number, &end, 10);
+                if(content_len == 0 && end == number) {
+                    fprintf(stderr, "Function convert: String was not a number.\n");
+                    return -3;
+                }
+                else if(content_len == ULLONG_MAX && errno) {
+                    fprintf(stderr, "Function convert: Value does not fit in unsigned long.\n");
+                    return -4;
+                }
+                else if(*end) {
+                    fprintf(stderr, "Function convert: str had garbage chars in the end.\n");
+                    return -5;
+                }
+
+                //mamy długość kontentu
+                size_t headers_len = headers_end + 4 - *buffer;
+
+                size_t body_bytes_recved = bytes_recvd - headers_len;
+
+                while(body_bytes_recved < content_len) {
+                    n = recv(client_fd, *buffer + bytes_recvd, buffer_size - bytes_recvd, 0);
+                    if(n <= 0) {
+                        return -1;
+                    }
+
+                    body_bytes_recved += n;
+                    bytes_recvd += n;   
+                }
+
+                *(*buffer + bytes_recvd) = '\0';
+
+                return 0;
+
+            }
+            
+            //sprawdzamy czy przyszło Transfer-Encoding: chunked
+            else if(trasfer_chunked != NULL) {
+                //jeśli jest transfer chunked to odbieramy według schematu
+                
+                //musimy sprawdzić czy w buforze jest już kolejny deskryptor długości
+                
+                //ale to może na później
+                send_http_501_Not_Implemented(client_fd, "Transfer-Encoding: chunked can't be handled by the server on this version.");
+                return 1;
+
+
+            }
+
+            else {
+                //jeśli nie ma ani tego, ani tego to kończymy
+                *headers_end = '\0'; //wyrzucamy \r\n\r\n z końcówki wiadomości
+                return 0;
+            }
+
+        }
+
+
+    }
+
+}
+
+
 
 /**
  * @brief Sending routine
@@ -131,6 +270,7 @@ int send_http_200_OK_set_cookie(int client_fd, char* session_id, int session_id_
                                         "HTTP/1.1 200 OK\r\n"
                                         "Content-Length: 0\r\n"
                                         "Date: %s\r\n"
+                                        "Connection: close\r\n"
                                         "Set-Cookie: sessionId=%s; Path=/; HttpOnly; SameSite=Lax; Max-Age=%d\r\n\r\n"
                                         , date, session_id, session_id_lifespan * 60);
 
@@ -489,6 +629,53 @@ int send_http_500_Internal_Server_Error(int client_fd, char* error) {
         char response[250];
 
         snprintf(response, sizeof(char) * 250, "HTTP/1.1 500 Internal Server Error\r\n"
+                                            "Date: %s\r\n"
+                                            "Content-Length: 0\r\n"
+                                            "Connection: close\r\n\r\n", date);
+
+        
+        if(send_routine(client_fd, response) != 0) {
+            return -1;
+        }
+        return 0;
+    }
+}
+
+/**
+ * @brief Send Not Implemented message.
+ * 
+ * @param client_fd socket descriptor - connection should be established before using this function.
+ * 
+ * @param error pointer to null-terminated error message. If this is a NULL-pointer, the response has no content body.
+ * 
+ * @return 0 if execution was successful, -1 if error occured while sending.
+ */
+int send_http_501_Not_Implemented(int client_fd, char* error) {
+    char date[50];
+    http_current_time(date);
+
+    if(error != NULL) {
+        size_t error_len = strlen(error);
+
+        char response[300 + error_len];
+
+        snprintf(response, sizeof(char) * (300 + error_len), "HTTP/1.1 501 Not Implemented\r\n"
+                                                            "Date: %s\r\n"
+                                                            "Content-Type: text/plain; charset=utf-8\r\n"
+                                                            "Content-Length: %zu\r\n"
+                                                            "Connection: close\r\n"
+                                                            "\r\n"
+                                                            "%s", date, error_len, error);
+
+        if(send_routine(client_fd, response) != 0) {
+            return -1;
+        }
+
+    }   
+    else {
+        char response[250];
+
+        snprintf(response, sizeof(char) * 250, "HTTP/1.1 501 Not Implemented\r\n"
                                             "Date: %s\r\n"
                                             "Content-Length: 0\r\n"
                                             "Connection: close\r\n\r\n", date);

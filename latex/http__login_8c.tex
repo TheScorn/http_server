@@ -1,0 +1,45 @@
+\doxysection{http\+\_\+login.\+c File Reference}
+\hypertarget{http__login_8c}{}\label{http__login_8c}\index{http\_login.c@{http\_login.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for http\+\_\+login.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=323pt]{http__login_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__login_8c_ae199cb1dc6a407dbf5256a5f3593ef85}{http\+\_\+login\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, int session\+\_\+id\+\_\+length, int session\+\_\+id\+\_\+lifespan, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Function for handling LOGIN requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__login_8c_ae199cb1dc6a407dbf5256a5f3593ef85}\label{http__login_8c_ae199cb1dc6a407dbf5256a5f3593ef85} 
+\index{http\_login.c@{http\_login.c}!http\_login\_routine@{http\_login\_routine}}
+\index{http\_login\_routine@{http\_login\_routine}!http\_login.c@{http\_login.c}}
+\doxysubsubsection{\texorpdfstring{http\_login\_routine()}{http\_login\_routine()}}
+{\footnotesize\ttfamily int http\+\_\+login\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{int}]{session\+\_\+id\+\_\+length,  }\item[{int}]{session\+\_\+id\+\_\+lifespan,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Function for handling LOGIN requests. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function. This funcion does not automatically close client\+\_\+fd socket.\\
+\hline
+{\em buffer} & pointer to null-\/terminated string with message recieved from user.\\
+\hline
+{\em session\+\_\+id\+\_\+length} & int that determines lenght of session tokens.\\
+\hline
+{\em session\+\_\+id\+\_\+lifespan} & int that describes number of minutes the sessions tokens are viable.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 for every send error, -\/2 if no login info found in message, -\/3 if database could not be opened, -\/4 if prepare failed, -\/5 if bind failed, -\/6 if execution failed, -\/7 if database could not be opened during token save, -\/8 if prepare failed, -\/9 if bind failed, -\/10 if execution of INSERT query failed. 1 if authorization was not passed. 
+\end{DoxyReturn}

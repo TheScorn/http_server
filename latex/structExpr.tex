@@ -1,0 +1,94 @@
+\doxysection{Expr Struct Reference}
+\hypertarget{structExpr}{}\label{structExpr}\index{Expr@{Expr}}
+
+
+Collaboration diagram for Expr\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structExpr__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structExpr_a101c55ddb6c149d95f0327831eb78225}\label{structExpr_a101c55ddb6c149d95f0327831eb78225} 
+u8 {\bfseries op}
+\item 
+\Hypertarget{structExpr_ad8f1faf0b235ffa1aae90034e0d5c85d}\label{structExpr_ad8f1faf0b235ffa1aae90034e0d5c85d} 
+char {\bfseries aff\+Expr}
+\item 
+\Hypertarget{structExpr_a0eacba0a2a6977e434b096b1cb9d5b9e}\label{structExpr_a0eacba0a2a6977e434b096b1cb9d5b9e} 
+u8 {\bfseries op2}
+\item 
+\Hypertarget{structExpr_aebac9ee7e6aa7adca63969d3ba8d0ded}\label{structExpr_aebac9ee7e6aa7adca63969d3ba8d0ded} 
+u32 {\bfseries flags}
+\item 
+\Hypertarget{structExpr_adf4ffc0491a3a1a60a822a4f43b6817f}\label{structExpr_adf4ffc0491a3a1a60a822a4f43b6817f} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>char \texorpdfstring{$\ast$}{*} {\bfseries zToken}\\
+\>int {\bfseries iValue}\\
+\} {\bfseries u}\\
+
+\end{tabbing}\item 
+\Hypertarget{structExpr_a0a78282ae0d696f4a25013a12e38b1ba}\label{structExpr_a0a78282ae0d696f4a25013a12e38b1ba} 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Left}
+\item 
+\Hypertarget{structExpr_aa08c218d5b0b6f8882e8bf9ec8822a08}\label{structExpr_aa08c218d5b0b6f8882e8bf9ec8822a08} 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Right}
+\item 
+\Hypertarget{structExpr_a3b99956e7a24a290ef8a4ce8b2a638f7}\label{structExpr_a3b99956e7a24a290ef8a4ce8b2a638f7} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} {\bfseries pList}\\
+\>\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} {\bfseries pSelect}\\
+\} {\bfseries x}\\
+
+\end{tabbing}\item 
+\Hypertarget{structExpr_a5a893ea309f801f23404e7e5ac02732b}\label{structExpr_a5a893ea309f801f23404e7e5ac02732b} 
+int {\bfseries n\+Height}
+\item 
+\Hypertarget{structExpr_af8e273f4d7d173bfb5996ed09054611c}\label{structExpr_af8e273f4d7d173bfb5996ed09054611c} 
+int {\bfseries i\+Table}
+\item 
+\Hypertarget{structExpr_ad19251a8eb6db3cf0bdffe0dcb07eeba}\label{structExpr_ad19251a8eb6db3cf0bdffe0dcb07eeba} 
+yn\+Var {\bfseries i\+Column}
+\item 
+\Hypertarget{structExpr_a9fe0ed6360b0a4cf5b67ab8def922033}\label{structExpr_a9fe0ed6360b0a4cf5b67ab8def922033} 
+i16 {\bfseries i\+Agg}
+\item 
+\Hypertarget{structExpr_af1e086080e58fae755bfec85abe14d83}\label{structExpr_af1e086080e58fae755bfec85abe14d83} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>int {\bfseries iJoin}\\
+\>int {\bfseries iOfst}\\
+\} {\bfseries w}\\
+
+\end{tabbing}\item 
+\Hypertarget{structExpr_a4fde82477256ee85f3a906263549082a}\label{structExpr_a4fde82477256ee85f3a906263549082a} 
+\mbox{\hyperlink{structAggInfo}{Agg\+Info}} \texorpdfstring{$\ast$}{*} {\bfseries p\+Agg\+Info}
+\item 
+\Hypertarget{structExpr_a3cc3e0edc58bebd5463ab22a669ba8a8}\label{structExpr_a3cc3e0edc58bebd5463ab22a669ba8a8} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} {\bfseries pTab}\\
+\>\mbox{\hyperlink{structWindow}{Window}} \texorpdfstring{$\ast$}{*} {\bfseries pWin}\\
+\>int {\bfseries nReg}\\
+\>struct \{\\
+\>\>int {\bfseries iAddr}\\
+\>\>int {\bfseries regReturn}\\
+\>\} {\bfseries sub}\\
+\} {\bfseries y}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+sqlite3.\+c\end{DoxyCompactItemize}

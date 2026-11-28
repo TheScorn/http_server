@@ -1,0 +1,42 @@
+\doxysection{http\+\_\+logout.\+c File Reference}
+\hypertarget{http__logout_8c}{}\label{http__logout_8c}\index{http\_logout.c@{http\_logout.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for http\+\_\+logout.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{http__logout_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__logout_8c_a63eee272981b184f01a6470d2be16187}{http\+\_\+logout\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Function for handling LOGOUT requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__logout_8c_a63eee272981b184f01a6470d2be16187}\label{http__logout_8c_a63eee272981b184f01a6470d2be16187} 
+\index{http\_logout.c@{http\_logout.c}!http\_logout\_routine@{http\_logout\_routine}}
+\index{http\_logout\_routine@{http\_logout\_routine}!http\_logout.c@{http\_logout.c}}
+\doxysubsubsection{\texorpdfstring{http\_logout\_routine()}{http\_logout\_routine()}}
+{\footnotesize\ttfamily int http\+\_\+logout\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Function for handling LOGOUT requests. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function. This function does not automatially close client\+\_\+fd socket.\\
+\hline
+{\em buffer} & pointer to null-\/terminated string with message recieved from user\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 for every send error, -\/2 if database could not be opened, -\/3 if DROP Query failed. 
+\end{DoxyReturn}

@@ -1,0 +1,216 @@
+\doxysection{helper\+\_\+functions.\+c File Reference}
+\hypertarget{helper__functions_8c}{}\label{helper__functions_8c}\index{helper\_functions.c@{helper\_functions.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$dirent.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$sys/syscall.\+h$>$}\newline
+{\ttfamily \#include $<$sys/types.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$linux/random.\+h$>$}\newline
+Include dependency graph for helper\+\_\+functions.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{helper__functions_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{helper__functions_8c_a369266c24eacffb87046522897a570d5}{\+\_\+\+GNU\+\_\+\+SOURCE}}~1
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_a48eeb1ce412c19c04b0bb3356ad55d49}{get\+\_\+file\+\_\+extension}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Function for finding file extensions. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_a9bc7a0bac0b0d7f1e6334b8fbfaa54f9}{get\+\_\+mime\+\_\+type}} (const char \texorpdfstring{$\ast$}{*}file\+\_\+ext)
+\begin{DoxyCompactList}\small\item\em Function returning mime-\/types. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{helper__functions_8c_ae8b0f42fb3611b987226f7f7dbb535ba}{case\+\_\+insensitive\+\_\+compare}} (const char \texorpdfstring{$\ast$}{*}word1, const char \texorpdfstring{$\ast$}{*}word2)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_a4499bd5edbba6f455959846c591f3f25}{get\+\_\+file\+\_\+case\+\_\+insensitive}} (const char \texorpdfstring{$\ast$}{*}file\+\_\+name)
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_a9e9c982a3ae2f7f73cfb3cb6bcb58031}{get\+\_\+username}} (char \texorpdfstring{$\ast$}{*}authorization)
+\begin{DoxyCompactList}\small\item\em Function for getting login from authorization. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_ae97b1aac910fb4c5e3312d0a84627c4b}{get\+\_\+password}} (char \texorpdfstring{$\ast$}{*}authorization)
+\begin{DoxyCompactList}\small\item\em Function for getting password from authorization. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{helper__functions_8c_aa7912c5b900345babe0e98bdf7e89a1e}{url\+\_\+decode}} (const char \texorpdfstring{$\ast$}{*}src)
+\begin{DoxyCompactList}\small\item\em url decoder \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{helper__functions_8c_a9747073236b53292ae435cf932550bb0}{generate\+\_\+session\+\_\+id}} (int length, char \texorpdfstring{$\ast$}{*}token)
+\begin{DoxyCompactList}\small\item\em Token generator. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{helper__functions_8c_ad14318be36800a8fa8d5ab6365350b55}{last\+\_\+occurence}} (char \texorpdfstring{$\ast$}{*}str, char chr)
+\begin{DoxyCompactList}\small\item\em Function for finding last occurence of a char in string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{helper__functions_8c_a369266c24eacffb87046522897a570d5}\label{helper__functions_8c_a369266c24eacffb87046522897a570d5} 
+\index{helper\_functions.c@{helper\_functions.c}!\_GNU\_SOURCE@{\_GNU\_SOURCE}}
+\index{\_GNU\_SOURCE@{\_GNU\_SOURCE}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{\_GNU\_SOURCE}{\_GNU\_SOURCE}}
+{\footnotesize\ttfamily \#define \+\_\+\+GNU\+\_\+\+SOURCE~1}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{helper__functions_8c_ae8b0f42fb3611b987226f7f7dbb535ba}\label{helper__functions_8c_ae8b0f42fb3611b987226f7f7dbb535ba} 
+\index{helper\_functions.c@{helper\_functions.c}!case\_insensitive\_compare@{case\_insensitive\_compare}}
+\index{case\_insensitive\_compare@{case\_insensitive\_compare}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{case\_insensitive\_compare()}{case\_insensitive\_compare()}}
+{\footnotesize\ttfamily bool case\+\_\+insensitive\+\_\+compare (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{word1,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{word2 }\end{DoxyParamCaption})}
+
+\Hypertarget{helper__functions_8c_a9747073236b53292ae435cf932550bb0}\label{helper__functions_8c_a9747073236b53292ae435cf932550bb0} 
+\index{helper\_functions.c@{helper\_functions.c}!generate\_session\_id@{generate\_session\_id}}
+\index{generate\_session\_id@{generate\_session\_id}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{generate\_session\_id()}{generate\_session\_id()}}
+{\footnotesize\ttfamily int generate\+\_\+session\+\_\+id (\begin{DoxyParamCaption}\item[{int}]{length,  }\item[{char \texorpdfstring{$\ast$}{*}}]{token }\end{DoxyParamCaption})}
+
+
+
+Token generator. 
+
+Function generates token of given length
+
+
+\begin{DoxyParams}{Parameters}
+{\em length} & length of token generated\\
+\hline
+{\em token} & address of the token \\
+\hline
+\end{DoxyParams}
+\Hypertarget{helper__functions_8c_a4499bd5edbba6f455959846c591f3f25}\label{helper__functions_8c_a4499bd5edbba6f455959846c591f3f25} 
+\index{helper\_functions.c@{helper\_functions.c}!get\_file\_case\_insensitive@{get\_file\_case\_insensitive}}
+\index{get\_file\_case\_insensitive@{get\_file\_case\_insensitive}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{get\_file\_case\_insensitive()}{get\_file\_case\_insensitive()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} get\+\_\+file\+\_\+case\+\_\+insensitive (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+name }\end{DoxyParamCaption})}
+
+\Hypertarget{helper__functions_8c_a48eeb1ce412c19c04b0bb3356ad55d49}\label{helper__functions_8c_a48eeb1ce412c19c04b0bb3356ad55d49} 
+\index{helper\_functions.c@{helper\_functions.c}!get\_file\_extension@{get\_file\_extension}}
+\index{get\_file\_extension@{get\_file\_extension}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{get\_file\_extension()}{get\_file\_extension()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} get\+\_\+file\+\_\+extension (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
+
+
+
+Function for finding file extensions. 
+
+Function returns pointer to the first char in filename after \textquotesingle{}.\textquotesingle{} char.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & const char pointer to char list containing filename\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointer to beginning of file extension 
+\end{DoxyReturn}
+\Hypertarget{helper__functions_8c_a9bc7a0bac0b0d7f1e6334b8fbfaa54f9}\label{helper__functions_8c_a9bc7a0bac0b0d7f1e6334b8fbfaa54f9} 
+\index{helper\_functions.c@{helper\_functions.c}!get\_mime\_type@{get\_mime\_type}}
+\index{get\_mime\_type@{get\_mime\_type}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{get\_mime\_type()}{get\_mime\_type()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} get\+\_\+mime\+\_\+type (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file\+\_\+ext }\end{DoxyParamCaption})}
+
+
+
+Function returning mime-\/types. 
+
+Function matches file extensions to their web page equvalent.
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+\_\+ext} & Constant pointer to char list containing file extension.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Constant pointer to char list containing mime-\/type. 
+\end{DoxyReturn}
+\Hypertarget{helper__functions_8c_ae97b1aac910fb4c5e3312d0a84627c4b}\label{helper__functions_8c_ae97b1aac910fb4c5e3312d0a84627c4b} 
+\index{helper\_functions.c@{helper\_functions.c}!get\_password@{get\_password}}
+\index{get\_password@{get\_password}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{get\_password()}{get\_password()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} get\+\_\+password (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{authorization }\end{DoxyParamCaption})}
+
+
+
+Function for getting password from authorization. 
+
+Function returns password from http base64 decoded authorization header in the form of login\+:password
+
+
+\begin{DoxyParams}{Parameters}
+{\em authorization} & pointer to char list containing authorization info\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointer to char list containing password 
+\end{DoxyReturn}
+\Hypertarget{helper__functions_8c_a9e9c982a3ae2f7f73cfb3cb6bcb58031}\label{helper__functions_8c_a9e9c982a3ae2f7f73cfb3cb6bcb58031} 
+\index{helper\_functions.c@{helper\_functions.c}!get\_username@{get\_username}}
+\index{get\_username@{get\_username}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{get\_username()}{get\_username()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} get\+\_\+username (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{authorization }\end{DoxyParamCaption})}
+
+
+
+Function for getting login from authorization. 
+
+Function returns login from http base64 decoded authorization header in the form of login\+:password
+
+
+\begin{DoxyParams}{Parameters}
+{\em authorization} & pointer to char list containing authorization info\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointer to char list containing username 
+\end{DoxyReturn}
+\Hypertarget{helper__functions_8c_ad14318be36800a8fa8d5ab6365350b55}\label{helper__functions_8c_ad14318be36800a8fa8d5ab6365350b55} 
+\index{helper\_functions.c@{helper\_functions.c}!last\_occurence@{last\_occurence}}
+\index{last\_occurence@{last\_occurence}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{last\_occurence()}{last\_occurence()}}
+{\footnotesize\ttfamily int last\+\_\+occurence (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str,  }\item[{char}]{chr }\end{DoxyParamCaption})}
+
+
+
+Function for finding last occurence of a char in string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & null terminated string\\
+\hline
+{\em chr} & character to be found\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+index of a last occurence of a string. -\/1 If no match found 
+\end{DoxyReturn}
+\Hypertarget{helper__functions_8c_aa7912c5b900345babe0e98bdf7e89a1e}\label{helper__functions_8c_aa7912c5b900345babe0e98bdf7e89a1e} 
+\index{helper\_functions.c@{helper\_functions.c}!url\_decode@{url\_decode}}
+\index{url\_decode@{url\_decode}!helper\_functions.c@{helper\_functions.c}}
+\doxysubsubsection{\texorpdfstring{url\_decode()}{url\_decode()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} url\+\_\+decode (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{src }\end{DoxyParamCaption})}
+
+
+
+url decoder 
+
+Function for decoding strings saved in an ASCII format
+
+
+\begin{DoxyParams}{Parameters}
+{\em src} & pointer to char list containing URL in ASCII format\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointer to decoded character list. This points to dynamically allocated memory that needs to be manually freed. 
+\end{DoxyReturn}

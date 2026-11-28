@@ -11,7 +11,7 @@
 #define HTTP_SERVER_H
 
 #define HTTP_SERVER_VERSION_MAJOR 1
-#define HTTP_SERVER_VERISON_MINOR 10
+#define HTTP_SERVER_VERISON_MINOR 11
 #define DB_PATH "/home/thescorn/science/mine/home_server/http_server/Database/http_server.db"
 
 struct input_args_struct {
@@ -108,6 +108,7 @@ int add_response_header(char* raw, const char* file_ext, char** processed);
 
 //////////////////////////////////////////////////////////////////////////
 //http_functions
+int http_recv(int client_fd, char **buffer, int buffer_size);
 
 int send_routine(int client_fd, char* message);
 
@@ -134,6 +135,8 @@ int send_http_404_Not_Found(int client_fd);
 int send_http_414_Request_URI_Too_Long(int client_fd, int uri_max_len);
 
 int send_http_500_Internal_Server_Error(int client_fd, char* error);
+
+int send_http_501_Not_Implemented(int client_fd, char* error);
 
 int send_http_502_Bad_Gateway(int client_fd);
 

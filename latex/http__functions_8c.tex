@@ -1,0 +1,351 @@
+\doxysection{http\+\_\+functions.\+c File Reference}
+\hypertarget{http__functions_8c}{}\label{http__functions_8c}\index{http\_functions.c@{http\_functions.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+Include dependency graph for http\+\_\+functions.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{http__functions_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{http__functions_8c_a4056c7832b5fc6b14ad65160dcc246a9}{send\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Sending routine. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a9261de26267a1500a38a39e78188c77a}{http\+\_\+current\+\_\+time}} (char \texorpdfstring{$\ast$}{*}date)
+\begin{DoxyCompactList}\small\item\em HTTP Date. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a72c0a5e0609b2026d45ef0322c3ad083}{send\+\_\+http\+\_\+200\+\_\+\+OK}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Send 200 OK. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a0a36e2f0117242a2f3a2bcf5cc6b5721}{send\+\_\+http\+\_\+200\+\_\+\+OK\+\_\+set\+\_\+cookie}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}session\+\_\+id, int session\+\_\+id\+\_\+lifespan)
+\begin{DoxyCompactList}\small\item\em Send 200 OK and set Cookie. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_aaa1961094b3a6de13d4bdb78b32bb1fc}{send\+\_\+http\+\_\+201\+\_\+\+Created}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Send 201 Created. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_aee17f7755d14c4449d3c18279c563b0a}{send\+\_\+http\+\_\+302\+\_\+\+Found\+\_\+main}} (int client\+\_\+fd, bool clear\+\_\+cookie)
+\begin{DoxyCompactList}\small\item\em Redirect to main (with optional cookie clearing) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a4cab0b58f2f73b562b7c702adf6eb40c}{send\+\_\+http\+\_\+302\+\_\+\+Found\+\_\+login}} (int client\+\_\+fd, bool clear\+\_\+cookie)
+\begin{DoxyCompactList}\small\item\em Redirect to login\+\_\+page. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_ab11a3a45a8074823df54d0c3f00025c8}{send\+\_\+http\+\_\+400\+\_\+\+Bad\+\_\+\+Request}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
+\begin{DoxyCompactList}\small\item\em Send Bad Request. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a1fe4c87e834d39544c8b140471bcbc22}{send\+\_\+http\+\_\+401\+\_\+\+Unauthorized}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Send 401 Unauthorized. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a72dfcb6a110ef86c3468dfcf98c906f5}{send\+\_\+http\+\_\+403\+\_\+\+Forbidden}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
+\begin{DoxyCompactList}\small\item\em Send 403 Forbidden. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_ab0a3cc3fbe316626d5615355900871c9}{send\+\_\+http\+\_\+404\+\_\+\+Not\+\_\+\+Found}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Send 404 Not Found. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a0159ffff7a3c9fb5024fe4a04fbaeb8f}{send\+\_\+http\+\_\+414\+\_\+\+Request\+\_\+\+URI\+\_\+\+Too\+\_\+\+Long}} (int client\+\_\+fd, int uri\+\_\+max\+\_\+len)
+\begin{DoxyCompactList}\small\item\em Send 414 Uri Too Long. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_af9aeaf46f43b4d5435d699231c5eca3c}{send\+\_\+http\+\_\+500\+\_\+\+Internal\+\_\+\+Server\+\_\+\+Error}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
+\begin{DoxyCompactList}\small\item\em Send Internal Server Error message. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f}{send\+\_\+http\+\_\+502\+\_\+\+Bad\+\_\+\+Gateway}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Send 502 Bad Gateway. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a6cf98d88a1cd721eee88490172516269}{send\+\_\+http\+\_\+503\+\_\+\+Service\+\_\+\+Unavailable}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
+\begin{DoxyCompactList}\small\item\em Send 503 Service Unavailable. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{http__functions_8c_a9261de26267a1500a38a39e78188c77a}\label{http__functions_8c_a9261de26267a1500a38a39e78188c77a} 
+\index{http\_functions.c@{http\_functions.c}!http\_current\_time@{http\_current\_time}}
+\index{http\_current\_time@{http\_current\_time}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{http\_current\_time()}{http\_current\_time()}}
+{\footnotesize\ttfamily int http\+\_\+current\+\_\+time (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{date }\end{DoxyParamCaption})}
+
+
+
+HTTP Date. 
+
+Function produces HTTP formated GMT date and time.
+
+
+\begin{DoxyParams}{Parameters}
+{\em date} & address for the date\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a72c0a5e0609b2026d45ef0322c3ad083}\label{http__functions_8c_a72c0a5e0609b2026d45ef0322c3ad083} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_200\_OK@{send\_http\_200\_OK}}
+\index{send\_http\_200\_OK@{send\_http\_200\_OK}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_200\_OK()}{send\_http\_200\_OK()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+200\+\_\+\+OK (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{message }\end{DoxyParamCaption})}
+
+
+
+Send 200 OK. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em message} & pointer to null terminated string that describes message that came with 200 response. If message is a NULL-\/pointer the 200 message will have no body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a0a36e2f0117242a2f3a2bcf5cc6b5721}\label{http__functions_8c_a0a36e2f0117242a2f3a2bcf5cc6b5721} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_200\_OK\_set\_cookie@{send\_http\_200\_OK\_set\_cookie}}
+\index{send\_http\_200\_OK\_set\_cookie@{send\_http\_200\_OK\_set\_cookie}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_200\_OK\_set\_cookie()}{send\_http\_200\_OK\_set\_cookie()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+200\+\_\+\+OK\+\_\+set\+\_\+cookie (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{session\+\_\+id,  }\item[{int}]{session\+\_\+id\+\_\+lifespan }\end{DoxyParamCaption})}
+
+
+
+Send 200 OK and set Cookie. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em session\+\_\+id} & pointer to null-\/terminated string with session id stored.\\
+\hline
+{\em session\+\_\+id\+\_\+lifespan} & int describing how long a token is viable in minutes.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_aaa1961094b3a6de13d4bdb78b32bb1fc}\label{http__functions_8c_aaa1961094b3a6de13d4bdb78b32bb1fc} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_201\_Created@{send\_http\_201\_Created}}
+\index{send\_http\_201\_Created@{send\_http\_201\_Created}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_201\_Created()}{send\_http\_201\_Created()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+201\+\_\+\+Created (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{message }\end{DoxyParamCaption})}
+
+
+
+Send 201 Created. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em message} & pointer to null terminated string that describes message that came with 201 response. If message is a NULL-\/pointer the 201 message will have no body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a4cab0b58f2f73b562b7c702adf6eb40c}\label{http__functions_8c_a4cab0b58f2f73b562b7c702adf6eb40c} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_302\_Found\_login@{send\_http\_302\_Found\_login}}
+\index{send\_http\_302\_Found\_login@{send\_http\_302\_Found\_login}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_302\_Found\_login()}{send\_http\_302\_Found\_login()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+302\+\_\+\+Found\+\_\+login (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{bool}]{clear\+\_\+cookie }\end{DoxyParamCaption})}
+
+
+
+Redirect to login\+\_\+page. 
+
+Function is used when the user is not logged in and requests a resource that requires it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em clear\+\_\+cookie} & boolean parameter that tells if clear-\/cookie header should be sent.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured inside send\+\_\+routine. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_aee17f7755d14c4449d3c18279c563b0a}\label{http__functions_8c_aee17f7755d14c4449d3c18279c563b0a} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_302\_Found\_main@{send\_http\_302\_Found\_main}}
+\index{send\_http\_302\_Found\_main@{send\_http\_302\_Found\_main}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_302\_Found\_main()}{send\_http\_302\_Found\_main()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+302\+\_\+\+Found\+\_\+main (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{bool}]{clear\+\_\+cookie }\end{DoxyParamCaption})}
+
+
+
+Redirect to main (with optional cookie clearing) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em clear\+\_\+cookie} & boolean parameter that tells if clear-\/cookie header should be sent.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured inside send\+\_\+routine. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_ab11a3a45a8074823df54d0c3f00025c8}\label{http__functions_8c_ab11a3a45a8074823df54d0c3f00025c8} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_400\_Bad\_Request@{send\_http\_400\_Bad\_Request}}
+\index{send\_http\_400\_Bad\_Request@{send\_http\_400\_Bad\_Request}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_400\_Bad\_Request()}{send\_http\_400\_Bad\_Request()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+400\+\_\+\+Bad\+\_\+\+Request (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{error }\end{DoxyParamCaption})}
+
+
+
+Send Bad Request. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a1fe4c87e834d39544c8b140471bcbc22}\label{http__functions_8c_a1fe4c87e834d39544c8b140471bcbc22} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_401\_Unauthorized@{send\_http\_401\_Unauthorized}}
+\index{send\_http\_401\_Unauthorized@{send\_http\_401\_Unauthorized}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_401\_Unauthorized()}{send\_http\_401\_Unauthorized()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+401\+\_\+\+Unauthorized (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})}
+
+
+
+Send 401 Unauthorized. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a72dfcb6a110ef86c3468dfcf98c906f5}\label{http__functions_8c_a72dfcb6a110ef86c3468dfcf98c906f5} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_403\_Forbidden@{send\_http\_403\_Forbidden}}
+\index{send\_http\_403\_Forbidden@{send\_http\_403\_Forbidden}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_403\_Forbidden()}{send\_http\_403\_Forbidden()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+403\+\_\+\+Forbidden (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{error }\end{DoxyParamCaption})}
+
+
+
+Send 403 Forbidden. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em error} & pointer to null terminated string that describes error that caused 403 response. If error is a NULL-\/pointer the 403 message will have no body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_ab0a3cc3fbe316626d5615355900871c9}\label{http__functions_8c_ab0a3cc3fbe316626d5615355900871c9} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_404\_Not\_Found@{send\_http\_404\_Not\_Found}}
+\index{send\_http\_404\_Not\_Found@{send\_http\_404\_Not\_Found}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_404\_Not\_Found()}{send\_http\_404\_Not\_Found()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+404\+\_\+\+Not\+\_\+\+Found (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})}
+
+
+
+Send 404 Not Found. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a0159ffff7a3c9fb5024fe4a04fbaeb8f}\label{http__functions_8c_a0159ffff7a3c9fb5024fe4a04fbaeb8f} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_414\_Request\_URI\_Too\_Long@{send\_http\_414\_Request\_URI\_Too\_Long}}
+\index{send\_http\_414\_Request\_URI\_Too\_Long@{send\_http\_414\_Request\_URI\_Too\_Long}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_414\_Request\_URI\_Too\_Long()}{send\_http\_414\_Request\_URI\_Too\_Long()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+414\+\_\+\+Request\+\_\+\+URI\+\_\+\+Too\+\_\+\+Long (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{int}]{uri\+\_\+max\+\_\+len }\end{DoxyParamCaption})}
+
+
+
+Send 414 Uri Too Long. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em uri\+\_\+max\+\_\+len} & int describing max length of URI that the server will accept.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_af9aeaf46f43b4d5435d699231c5eca3c}\label{http__functions_8c_af9aeaf46f43b4d5435d699231c5eca3c} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_500\_Internal\_Server\_Error@{send\_http\_500\_Internal\_Server\_Error}}
+\index{send\_http\_500\_Internal\_Server\_Error@{send\_http\_500\_Internal\_Server\_Error}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_500\_Internal\_Server\_Error()}{send\_http\_500\_Internal\_Server\_Error()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+500\+\_\+\+Internal\+\_\+\+Server\+\_\+\+Error (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{error }\end{DoxyParamCaption})}
+
+
+
+Send Internal Server Error message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em error} & pointer to null-\/terminated error message. If this is a NULL-\/pointer, the response has no content body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f}\label{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_502\_Bad\_Gateway@{send\_http\_502\_Bad\_Gateway}}
+\index{send\_http\_502\_Bad\_Gateway@{send\_http\_502\_Bad\_Gateway}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_502\_Bad\_Gateway()}{send\_http\_502\_Bad\_Gateway()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+502\+\_\+\+Bad\+\_\+\+Gateway (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})}
+
+
+
+Send 502 Bad Gateway. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a6cf98d88a1cd721eee88490172516269}\label{http__functions_8c_a6cf98d88a1cd721eee88490172516269} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_503\_Service\_Unavailable@{send\_http\_503\_Service\_Unavailable}}
+\index{send\_http\_503\_Service\_Unavailable@{send\_http\_503\_Service\_Unavailable}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_503\_Service\_Unavailable()}{send\_http\_503\_Service\_Unavailable()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+503\+\_\+\+Service\+\_\+\+Unavailable (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{error }\end{DoxyParamCaption})}
+
+
+
+Send 503 Service Unavailable. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em error} & pointer to null terminated string that describes error that caused 503 response. If error is a NULL-\/pointer the 503 message will have no body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a4056c7832b5fc6b14ad65160dcc246a9}\label{http__functions_8c_a4056c7832b5fc6b14ad65160dcc246a9} 
+\index{http\_functions.c@{http\_functions.c}!send\_routine@{send\_routine}}
+\index{send\_routine@{send\_routine}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_routine()}{send\_routine()}}
+{\footnotesize\ttfamily int send\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{message }\end{DoxyParamCaption})}
+
+
+
+Sending routine. 
+
+Function checks strlen of message and, using while loop, sends all bytes
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em message} & pointer to null-\/terminated string user want to send\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}

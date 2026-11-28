@@ -1,0 +1,287 @@
+\begin{theindex}
+
+  \item {\_GNU\_SOURCE}
+    \subitem {helper\_functions.c}, \hyperpage{9}
+  \item {\_POSIX\_C\_SOURCE}
+    \subitem {http\_server.c}, \hyperpage{27}
+
+  \indexspace
+
+  \item {add\_prefix}
+    \subitem {NAS\_API.c}, \hyperpage{29}
+  \item {add\_response\_header}
+    \subitem {http\_build\_response.c}, \hyperpage{13}
+  \item {argument\_handler.c}, \hyperpage{3}
+    \subitem {handle\_arguments}, \hyperpage{3}
+    \subitem {verify\_int}, \hyperpage{4}
+  \item {authenticate}
+    \subitem {db\_interface.c}, \hyperpage{5}
+  \item {authorize}
+    \subitem {db\_interface.c}, \hyperpage{5}
+  \item {authorize\_NAS}
+    \subitem {db\_interface.c}, \hyperpage{6}
+
+  \indexspace
+
+  \item {build\_http\_response}
+    \subitem {http\_build\_response.c}, \hyperpage{14}
+
+  \indexspace
+
+  \item {case\_insensitive\_compare}
+    \subitem {helper\_functions.c}, \hyperpage{9}
+  \item {convert}
+    \subitem {NAS\_API.c}, \hyperpage{29}
+
+  \indexspace
+
+  \item {db\_interface.c}, \hyperpage{4}
+    \subitem {authenticate}, \hyperpage{5}
+    \subitem {authorize}, \hyperpage{5}
+    \subitem {authorize\_NAS}, \hyperpage{6}
+    \subitem {drop\_all\_sessions}, \hyperpage{6}
+    \subitem {drop\_session}, \hyperpage{6}
+    \subitem {get\_file\_info}, \hyperpage{7}
+    \subitem {save\_session\_id}, \hyperpage{7}
+    \subitem {test\_con}, \hyperpage{8}
+  \item {DEL\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{29}
+  \item {drop\_all\_sessions}
+    \subitem {db\_interface.c}, \hyperpage{6}
+  \item {drop\_session}
+    \subitem {db\_interface.c}, \hyperpage{6}
+
+  \indexspace
+
+  \item {find\_matches}
+    \subitem {PPHP.c}, \hyperpage{40}
+
+  \indexspace
+
+  \item {generate\_session\_id}
+    \subitem {helper\_functions.c}, \hyperpage{9}
+  \item {get\_file\_case\_insensitive}
+    \subitem {helper\_functions.c}, \hyperpage{9}
+  \item {get\_file\_extension}
+    \subitem {helper\_functions.c}, \hyperpage{10}
+  \item {get\_file\_info}
+    \subitem {db\_interface.c}, \hyperpage{7}
+  \item {get\_int\_len}
+    \subitem {NAS\_API.c}, \hyperpage{30}
+  \item {get\_mime\_type}
+    \subitem {helper\_functions.c}, \hyperpage{10}
+  \item {get\_password}
+    \subitem {helper\_functions.c}, \hyperpage{10}
+  \item {get\_username}
+    \subitem {helper\_functions.c}, \hyperpage{11}
+
+  \indexspace
+
+  \item {handle\_arguments}
+    \subitem {argument\_handler.c}, \hyperpage{3}
+  \item {handle\_client}
+    \subitem {http\_handler.c}, \hyperpage{23}
+  \item {helper\_functions.c}, \hyperpage{8}
+    \subitem {\_GNU\_SOURCE}, \hyperpage{9}
+    \subitem {case\_insensitive\_compare}, \hyperpage{9}
+    \subitem {generate\_session\_id}, \hyperpage{9}
+    \subitem {get\_file\_case\_insensitive}, \hyperpage{9}
+    \subitem {get\_file\_extension}, \hyperpage{10}
+    \subitem {get\_mime\_type}, \hyperpage{10}
+    \subitem {get\_password}, \hyperpage{10}
+    \subitem {get\_username}, \hyperpage{11}
+    \subitem {last\_occurence}, \hyperpage{11}
+    \subitem {url\_decode}, \hyperpage{11}
+  \item {http\_build\_response.c}, \hyperpage{13}
+    \subitem {add\_response\_header}, \hyperpage{13}
+    \subitem {build\_http\_response}, \hyperpage{14}
+    \subitem {load\_file}, \hyperpage{14}
+  \item {http\_current\_time}
+    \subitem {http\_functions.c}, \hyperpage{16}
+  \item {http\_functions.c}, \hyperpage{15}
+    \subitem {http\_current\_time}, \hyperpage{16}
+    \subitem {send\_http\_200\_OK}, \hyperpage{16}
+    \subitem {send\_http\_200\_OK\_set\_cookie}, \hyperpage{16}
+    \subitem {send\_http\_201\_Created}, \hyperpage{17}
+    \subitem {send\_http\_302\_Found\_login}, \hyperpage{17}
+    \subitem {send\_http\_302\_Found\_main}, \hyperpage{17}
+    \subitem {send\_http\_400\_Bad\_Request}, \hyperpage{18}
+    \subitem {send\_http\_401\_Unauthorized}, \hyperpage{18}
+    \subitem {send\_http\_403\_Forbidden}, \hyperpage{18}
+    \subitem {send\_http\_404\_Not\_Found}, \hyperpage{19}
+    \subitem {send\_http\_414\_Request\_URI\_Too\_Long}, \hyperpage{19}
+    \subitem {send\_http\_500\_Internal\_Server\_Error}, \hyperpage{19}
+    \subitem {send\_http\_502\_Bad\_Gateway}, \hyperpage{20}
+    \subitem {send\_http\_503\_Service\_Unavailable}, \hyperpage{20}
+    \subitem {send\_routine}, \hyperpage{20}
+  \item {http\_get.c}, \hyperpage{21}
+    \subitem {http\_get\_routine}, \hyperpage{21}
+  \item {http\_get\_routine}
+    \subitem {http\_get.c}, \hyperpage{21}
+  \item {http\_handler.c}, \hyperpage{22}
+    \subitem {handle\_client}, \hyperpage{23}
+  \item {http\_login.c}, \hyperpage{23}
+    \subitem {http\_login\_routine}, \hyperpage{24}
+  \item {http\_login\_routine}
+    \subitem {http\_login.c}, \hyperpage{24}
+  \item {http\_logout.c}, \hyperpage{24}
+    \subitem {http\_logout\_routine}, \hyperpage{25}
+  \item {http\_logout\_routine}
+    \subitem {http\_logout.c}, \hyperpage{25}
+  \item {http\_NAS.c}, \hyperpage{25}
+    \subitem {http\_NAS\_routine}, \hyperpage{26}
+  \item {http\_NAS\_routine}
+    \subitem {http\_NAS.c}, \hyperpage{26}
+  \item {http\_server.c}, \hyperpage{26}
+    \subitem {\_POSIX\_C\_SOURCE}, \hyperpage{27}
+    \subitem {main}, \hyperpage{27}
+
+  \indexspace
+
+  \item {last\_occurence}
+    \subitem {helper\_functions.c}, \hyperpage{11}
+  \item {LIST\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{30}
+  \item {LIST\_to\_json}
+    \subitem {NAS\_API.c}, \hyperpage{31}
+  \item {load\_file}
+    \subitem {http\_build\_response.c}, \hyperpage{14}
+  \item {LOGINTEST\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{31}
+
+  \indexspace
+
+  \item {main}
+    \subitem {http\_server.c}, \hyperpage{27}
+  \item {MKDIR\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{31}
+
+  \indexspace
+
+  \item {NAS\_API.c}, \hyperpage{27}
+    \subitem {add\_prefix}, \hyperpage{29}
+    \subitem {convert}, \hyperpage{29}
+    \subitem {DEL\_routine}, \hyperpage{29}
+    \subitem {get\_int\_len}, \hyperpage{30}
+    \subitem {LIST\_routine}, \hyperpage{30}
+    \subitem {LIST\_to\_json}, \hyperpage{31}
+    \subitem {LOGINTEST\_routine}, \hyperpage{31}
+    \subitem {MKDIR\_routine}, \hyperpage{31}
+    \subitem {pre\_GET\_routine\_acc}, \hyperpage{32}
+    \subitem {pre\_PUT\_routine}, \hyperpage{33}
+    \subitem {recv\_convert\_prefix}, \hyperpage{33}
+    \subitem {recv\_message}, \hyperpage{34}
+    \subitem {send\_ACCEPT}, \hyperpage{34}
+    \subitem {send\_ACK}, \hyperpage{34}
+    \subitem {send\_DEL}, \hyperpage{35}
+    \subitem {send\_GET}, \hyperpage{35}
+    \subitem {send\_LIST}, \hyperpage{36}
+    \subitem {send\_LOGINTEST}, \hyperpage{36}
+    \subitem {send\_MKDIR}, \hyperpage{37}
+    \subitem {send\_PUT}, \hyperpage{37}
+    \subitem {send\_REFUSE}, \hyperpage{37}
+    \subitem {send\_TEST}, \hyperpage{38}
+    \subitem {test\_NAS\_connection}, \hyperpage{38}
+    \subitem {TEST\_routine}, \hyperpage{38}
+
+  \indexspace
+
+  \item {PPHP.c}, \hyperpage{40}
+    \subitem {find\_matches}, \hyperpage{40}
+    \subitem {PPHP\_first\_field\_insert}, \hyperpage{41}
+    \subitem {PPHP\_key\_val\_insert}, \hyperpage{41}
+    \subitem {PPHP\_key\_val\_insert2}, \hyperpage{42}
+    \subitem {PPHP\_var\_field\_insert}, \hyperpage{42}
+  \item {PPHP\_first\_field\_insert}
+    \subitem {PPHP.c}, \hyperpage{41}
+  \item {PPHP\_key\_val\_insert}
+    \subitem {PPHP.c}, \hyperpage{41}
+  \item {PPHP\_key\_val\_insert2}
+    \subitem {PPHP.c}, \hyperpage{42}
+  \item {PPHP\_var\_field\_insert}
+    \subitem {PPHP.c}, \hyperpage{42}
+  \item {pre\_GET\_routine\_acc}
+    \subitem {NAS\_API.c}, \hyperpage{32}
+  \item {pre\_PUT\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{33}
+
+  \indexspace
+
+  \item {recv\_convert\_prefix}
+    \subitem {NAS\_API.c}, \hyperpage{33}
+  \item {recv\_message}
+    \subitem {NAS\_API.c}, \hyperpage{34}
+
+  \indexspace
+
+  \item {save\_session\_id}
+    \subitem {db\_interface.c}, \hyperpage{7}
+  \item {send\_ACCEPT}
+    \subitem {NAS\_API.c}, \hyperpage{34}
+  \item {send\_ACK}
+    \subitem {NAS\_API.c}, \hyperpage{34}
+  \item {send\_DEL}
+    \subitem {NAS\_API.c}, \hyperpage{35}
+  \item {send\_GET}
+    \subitem {NAS\_API.c}, \hyperpage{35}
+  \item {send\_http\_200\_OK}
+    \subitem {http\_functions.c}, \hyperpage{16}
+  \item {send\_http\_200\_OK\_set\_cookie}
+    \subitem {http\_functions.c}, \hyperpage{16}
+  \item {send\_http\_201\_Created}
+    \subitem {http\_functions.c}, \hyperpage{17}
+  \item {send\_http\_302\_Found\_login}
+    \subitem {http\_functions.c}, \hyperpage{17}
+  \item {send\_http\_302\_Found\_main}
+    \subitem {http\_functions.c}, \hyperpage{17}
+  \item {send\_http\_400\_Bad\_Request}
+    \subitem {http\_functions.c}, \hyperpage{18}
+  \item {send\_http\_401\_Unauthorized}
+    \subitem {http\_functions.c}, \hyperpage{18}
+  \item {send\_http\_403\_Forbidden}
+    \subitem {http\_functions.c}, \hyperpage{18}
+  \item {send\_http\_404\_Not\_Found}
+    \subitem {http\_functions.c}, \hyperpage{19}
+  \item {send\_http\_414\_Request\_URI\_Too\_Long}
+    \subitem {http\_functions.c}, \hyperpage{19}
+  \item {send\_http\_500\_Internal\_Server\_Error}
+    \subitem {http\_functions.c}, \hyperpage{19}
+  \item {send\_http\_502\_Bad\_Gateway}
+    \subitem {http\_functions.c}, \hyperpage{20}
+  \item {send\_http\_503\_Service\_Unavailable}
+    \subitem {http\_functions.c}, \hyperpage{20}
+  \item {send\_LIST}
+    \subitem {NAS\_API.c}, \hyperpage{36}
+  \item {send\_LOGINTEST}
+    \subitem {NAS\_API.c}, \hyperpage{36}
+  \item {send\_MKDIR}
+    \subitem {NAS\_API.c}, \hyperpage{37}
+  \item {send\_PUT}
+    \subitem {NAS\_API.c}, \hyperpage{37}
+  \item {send\_REFUSE}
+    \subitem {NAS\_API.c}, \hyperpage{37}
+  \item {send\_routine}
+    \subitem {http\_functions.c}, \hyperpage{20}
+  \item {send\_TEST}
+    \subitem {NAS\_API.c}, \hyperpage{38}
+
+  \indexspace
+
+  \item {test\_con}
+    \subitem {db\_interface.c}, \hyperpage{8}
+  \item {test\_NAS\_connection}
+    \subitem {NAS\_API.c}, \hyperpage{38}
+  \item {TEST\_routine}
+    \subitem {NAS\_API.c}, \hyperpage{38}
+
+  \indexspace
+
+  \item {url\_decode}
+    \subitem {helper\_functions.c}, \hyperpage{11}
+
+  \indexspace
+
+  \item {verify\_int}
+    \subitem {argument\_handler.c}, \hyperpage{4}
+
+\end{theindex}

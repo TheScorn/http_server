@@ -158,7 +158,7 @@ int main(int argc, char **argv) {
     sa.sa_flags = 0;
 
     sigaction(SIGINT, &sa, NULL);
-
+    int client_fd;
 
     //signal(SIGINT, sig_handler);
     //handle
@@ -166,11 +166,9 @@ int main(int argc, char **argv) {
 
         struct sockaddr_in client_addr;
         socklen_t client_addr_len = sizeof(client_addr);
-        int* client_fd = (int*)malloc(sizeof(int));
         //int client_fd;
-        if((*client_fd = accept(serverSocket, (struct sockaddr *)&client_addr, &client_addr_len)) < 0) {
+        if((client_fd = accept(serverSocket, (struct sockaddr *)&client_addr, &client_addr_len)) < 0) {
             if(errno == EINTR && !run) {
-                free(client_fd);
                 break;
             }
             fprintf(stderr, "Accept failed.\n");
@@ -180,11 +178,10 @@ int main(int argc, char **argv) {
         struct handle_args_struct* handle_args = (struct handle_args_struct*)malloc(sizeof(struct handle_args_struct));
         if(handle_args == NULL) {
             fprintf(stderr, "No memory allocated for handle_args_struct");
-            free(client_fd);
             break;
         }
 
-        memcpy(&(handle_args->client_fd), client_fd, sizeof(int));
+        memcpy(&(handle_args->client_fd), &client_fd, sizeof(int));
         memcpy(&(handle_args->session_id_length), &(input_args.session_id_length), sizeof(int));
         memcpy(&(handle_args->session_id_lifespan), &(input_args.session_id_lifespan), sizeof(int));
         memcpy(&(handle_args->uri_max_len), &(input_args.uri_max_len), sizeof(int));
@@ -200,9 +197,15 @@ int main(int argc, char **argv) {
         //handle_args.client_fd = (int*)malloc(sizeof(int));
         //memcpy(handle_args.client_fd, client_fd, sizeof(int));
         
-        pthread_create(&thread_id, NULL, handle_client, (void *)handle_args); //było wcześniej (void *)client_fd
+        char th_err = pthread_create(&thread_id, NULL, handle_client, (void *)handle_args); //było wcześniej (void *)client_fd
+        if(th_err != 0) {
+            fprintf(stderr, "Pthread create failed: %s.\n", strerror(th_err));
+            close(handle_args->client_fd);
+            free(handle_args);
+            continue;
+        }
         pthread_detach(thread_id);
-        free(client_fd); //zwalniamy tą pamięć a tą ze structu zwolnimy w wątku
+         //zwalniamy tą pamięć a tą ze structu zwolnimy w wątku
         
     }
 
@@ -219,7 +222,7 @@ int main(int argc, char **argv) {
         printf("Sessions dropped.\n");
     }
     printf("http server shutting down.\n");
-    return 0;
+
 }
 
 

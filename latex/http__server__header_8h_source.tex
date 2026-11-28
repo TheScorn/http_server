@@ -1,0 +1,192 @@
+\doxysection{http\+\_\+server\+\_\+header.\+h}
+\hypertarget{http__server__header_8h_source}{}\label{http__server__header_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <netinet/in.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <regex.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ HTTP\_SERVER\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ HTTP\_SERVER\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ HTTP\_SERVER\_VERSION\_MAJOR\ 1}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ HTTP\_SERVER\_VERISON\_MINOR\ 10}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ DB\_PATH\ "{}/home/thescorn/science/mine/home\_server/http\_server/Database/http\_server.db"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structinput__args__struct}{input\_args\_struct}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ verbose\_init;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ print\_help;}
+\DoxyCodeLine{00020\ \ \ \ \ uint16\_t\ selected\_port;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ uri\_max\_len;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ session\_id\_length;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ session\_id\_lifespan;}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{struct\ }sockaddr\_in\ NAS\_add;}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structhandle__args__struct}{handle\_args\_struct}}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ verbose\_init;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ test\_passed;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ client\_fd;}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ session\_id\_length;}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ session\_id\_lifespan;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ uri\_max\_len;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{struct\ }sockaddr\_in\ NAS\_add;}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structfile__info__struct}{file\_info\_struct}}\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{char}\ file\_path[100];}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ zone\_id;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{char}\ zone\_name[30];}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{int}\ zone\_type;}
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structclient__info__struct}{client\_info\_struct}}\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ logged\_in;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{int}\ elevated;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{char}\ name[30];}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{char}\ email[40];}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{char}\ password[30];}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{char}\ NAS\_username[30];}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{char}\ NAS\_password[30];}
+\DoxyCodeLine{00052\ \ \ \ \ }
+\DoxyCodeLine{00053\ \};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{enum}\ connection\_type\_en\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ UNKNOWN,\ GET,\ LOGIN,\ LOGOUT,\ NAS}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ *handle\_client(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{bool}\ case\_insensitive\_compare(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *word1,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *word2);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{char}\ *get\_file\_case\_insensitive(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file\_name);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{int}\ build\_http\_response(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file\_path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file\_ext,\ \textcolor{keywordtype}{char}\ **response);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{int}\ handle\_arguments(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}\ **argv,\textcolor{keyword}{struct}\ \mbox{\hyperlink{structinput__args__struct}{input\_args\_struct}}\ *args);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{int}\ get\_file\_info(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structfile__info__struct}{file\_info\_struct}}*\ page\_info);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{int}\ get\_client\_info(\textcolor{keywordtype}{char}*\ name,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structclient__info__struct}{client\_info\_struct}}*\ client\_info);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{keywordtype}{int}\ test\_con();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{int}\ test\_NAS\_connection(\textcolor{keyword}{struct}\ sockaddr\_in*\ NAS\_add);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00082\ \textcolor{comment}{//Functions\ included\ in\ Tests\ are\ inside\ this\ bracket}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00085\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00089\ \textcolor{comment}{//Simple\ functionalities}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{keywordtype}{int}\ generate\_session\_id(\textcolor{keywordtype}{int}\ length,\ \textcolor{keywordtype}{char}*\ token);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *get\_file\_extension(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{keywordtype}{char}\ *\ get\_username(\textcolor{keywordtype}{char}\ *\ authorization);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{char}\ *\ get\_password(\textcolor{keywordtype}{char}\ *\ authorization);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{keywordtype}{char}\ *url\_decode(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *src);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *\ base64\_decode(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *src,\ \textcolor{keywordtype}{size\_t}\ len,\ \textcolor{keywordtype}{size\_t}\ *out\_len);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *get\_mime\_type(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file\_ext);}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{keywordtype}{int}\ load\_file(\textcolor{keywordtype}{char}*\ file\_path,\ \textcolor{keywordtype}{char}**\ file);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{keywordtype}{int}\ add\_response\_header(\textcolor{keywordtype}{char}*\ raw,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file\_ext,\ \textcolor{keywordtype}{char}**\ processed);}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//http\_functions}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{keywordtype}{int}\ send\_routine(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ message);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{keywordtype}{int}\ http\_current\_time(\textcolor{keywordtype}{char}*\ date);}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{keywordtype}{int}\ send\_http\_200\_OK(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ message);}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{keywordtype}{int}\ send\_http\_200\_OK\_set\_cookie(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ session\_id,\ \textcolor{keywordtype}{int}\ session\_id\_lifespan);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{keywordtype}{int}\ send\_http\_201\_Created(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ message);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{int}\ send\_http\_302\_Found\_main(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{bool}\ clear\_cookie);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{keywordtype}{int}\ send\_http\_302\_Found\_login(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{bool}\ clear\_cookie);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{keywordtype}{int}\ send\_http\_400\_Bad\_Request(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ error);}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{keywordtype}{int}\ send\_http\_401\_Unauthorized(\textcolor{keywordtype}{int}\ client\_fd);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{keywordtype}{int}\ send\_http\_403\_Forbidden(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ error);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \textcolor{keywordtype}{int}\ send\_http\_404\_Not\_Found(\textcolor{keywordtype}{int}\ client\_fd);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \textcolor{keywordtype}{int}\ send\_http\_414\_Request\_URI\_Too\_Long(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{int}\ uri\_max\_len);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{keywordtype}{int}\ send\_http\_500\_Internal\_Server\_Error(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ error);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{keywordtype}{int}\ send\_http\_502\_Bad\_Gateway(\textcolor{keywordtype}{int}\ client\_fd);}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{keywordtype}{int}\ send\_http\_503\_Service\_Unavailable(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ error);}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00144\ \textcolor{comment}{//http\ request\ handlers}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{keywordtype}{int}\ http\_get\_routine(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ buffer,\ regmatch\_t*\ matches,\ \textcolor{keywordtype}{int}\ uri\_max\_len,\ \textcolor{keywordtype}{char}*\ db\_path);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{keywordtype}{int}\ http\_logout\_routine(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{char}*\ db\_path);}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{keywordtype}{int}\ http\_login\_routine(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{int}\ session\_id\_length,\ \textcolor{keywordtype}{int}\ session\_id\_lifespan,\ \textcolor{keywordtype}{char}*\ db\_path);}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \textcolor{keywordtype}{int}\ http\_NAS\_routine(\textcolor{keywordtype}{int}\ client\_fd,\ \textcolor{keywordtype}{char}*\ buffer,\ regmatch\_t*\ NAS\_matches,\ \textcolor{keywordtype}{int}\ session\_id\_length,\ \textcolor{keyword}{struct}\ sockaddr\_in*\ NAS\_add,\ \textcolor{keywordtype}{char}*\ db\_path);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00156\ \}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{keywordtype}{int}\ authenticate(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}*\ login,\ \textcolor{keywordtype}{char}*\ password,\ \textcolor{keywordtype}{int}*\ user\_id);}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{keywordtype}{int}\ save\_session\_id(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}*\ session\_id,\ \textcolor{keywordtype}{int}\ user\_id,\ time\_t\ expiry);}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \textcolor{keywordtype}{int}\ authorize(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}*\ session\_id,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structclient__info__struct}{client\_info\_struct}}*\ client\_info);}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{keywordtype}{int}\ authorize\_NAS(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}*\ session\_id,\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{structclient__info__struct}{client\_info\_struct}}*\ client\_info);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{keywordtype}{int}\ drop\_all\_sessions(\textcolor{keywordtype}{char}*\ db\_path);}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{keywordtype}{int}\ drop\_session(\textcolor{keywordtype}{char}*\ db\_path,\ \textcolor{keywordtype}{char}*\ sesion\_id);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \textcolor{keywordtype}{int}\ last\_occurence(\textcolor{keywordtype}{char}*\ str,\ \textcolor{keywordtype}{char}\ chr);}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ VERBOSE\_INIT\_DEFAULT\ false}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ VERBOSE\_INPUT\_DEFAULT\ false}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ DEFAULT\_PORT\ 54001}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ PAGES\ "{}./pages"{}}}
+\DoxyCodeLine{00180\ \textcolor{comment}{//zmieniamy\ bufor\ wejściowy\ na\ 100kB,\ to\ i\ tak\ jest\ aż\ nadto}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ DEFAULT\_BUFFER\_SIZE\ 102400}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ DB\_HOST\ "{}localhost"{}}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ DB\_USER\ "{}http\_server"{}}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ DB\_PASSWORD\ "{}passwd"{}}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ DB\ "{}HTTP\_SERVER\_INFO"{}}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ DEFAULT\_SESSION\_ID\_LENGTH\ 24}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ DEFAULT\_SESSION\_ID\_LIFESPAN\ 30}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ MAX\_NUMBER\_OF\_PAGE\_VAR\ 10}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ DEFAULT\_NAS\_IP\ "{}127.0.0.1"{}}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ DEFAULT\_NAS\_PORT\ 54004}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ DEFAULT\_URI\_MAX\_LEN\ 512}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ URI\_MAX\_LEN\_LIMIT\ 4096}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

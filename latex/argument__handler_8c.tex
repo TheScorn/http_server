@@ -1,0 +1,68 @@
+\doxysection{argument\+\_\+handler.\+c File Reference}
+\hypertarget{argument__handler_8c}{}\label{argument__handler_8c}\index{argument\_handler.c@{argument\_handler.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
+Include dependency graph for argument\+\_\+handler.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{argument__handler_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{argument__handler_8c_ab808cad8147a114284ea6718e2048c50}{verify\+\_\+int}} (char \texorpdfstring{$\ast$}{*}int\+\_\+str)
+\begin{DoxyCompactList}\small\item\em Simple function fo checking if str value can be represented by an int. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{argument__handler_8c_a238a9a5db8485f6263d1e92ee3d23618}{handle\+\_\+arguments}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv, struct input\+\_\+args\+\_\+struct \texorpdfstring{$\ast$}{*}args)
+\begin{DoxyCompactList}\small\item\em Function that handles arguments givent to \doxylink{http__server_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main()} \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{argument__handler_8c_a238a9a5db8485f6263d1e92ee3d23618}\label{argument__handler_8c_a238a9a5db8485f6263d1e92ee3d23618} 
+\index{argument\_handler.c@{argument\_handler.c}!handle\_arguments@{handle\_arguments}}
+\index{handle\_arguments@{handle\_arguments}!argument\_handler.c@{argument\_handler.c}}
+\doxysubsubsection{\texorpdfstring{handle\_arguments()}{handle\_arguments()}}
+{\footnotesize\ttfamily int handle\+\_\+arguments (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv,  }\item[{struct input\+\_\+args\+\_\+struct \texorpdfstring{$\ast$}{*}}]{args }\end{DoxyParamCaption})}
+
+
+
+Function that handles arguments givent to \doxylink{http__server_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main()} 
+
+Function iterates over arguments givent to \doxylink{http__server_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main()}, then sets values to corresponding variables Flags\+: -\/h Prints help message -\/p \{port number\} set port number -\/v turn on verbose init mode -\/sid\+Ln \{length\} set session id length -\/sid\+Lfs \{lifespan\} set session id lifespan in minutes -\/NAS \{NAS ip\}\+:\{NAS port\} set NAS server ip and port
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & number of arguments given to main \\
+\hline
+{\em argv} & address of the list of arguments given to main \\
+\hline
+{\em args} & address of a struct consisting of variables to be set\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful some negative int if error occured. 
+\end{DoxyReturn}
+\Hypertarget{argument__handler_8c_ab808cad8147a114284ea6718e2048c50}\label{argument__handler_8c_ab808cad8147a114284ea6718e2048c50} 
+\index{argument\_handler.c@{argument\_handler.c}!verify\_int@{verify\_int}}
+\index{verify\_int@{verify\_int}!argument\_handler.c@{argument\_handler.c}}
+\doxysubsubsection{\texorpdfstring{verify\_int()}{verify\_int()}}
+{\footnotesize\ttfamily int verify\+\_\+int (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{int\+\_\+str }\end{DoxyParamCaption})}
+
+
+
+Simple function fo checking if str value can be represented by an int. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em int\+\_\+str} & char pointer supposedly representing string\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if str can be represented by int, -\/1 if not. 
+\end{DoxyReturn}

@@ -29,28 +29,16 @@
  * 4 if user had insufficient rights to access requested resource
  * 
  */
-int http_get_routine(int client_fd, char* buffer, regmatch_t* matches, int uri_max_len, char* db_path) {
+int http_get_routine(int client_fd, char* buffer, char* uri, char* db_path) {
     struct client_info_struct client_info;
     client_info.logged_in = false;
     client_info.elevated = 0;
     strncpy(client_info.name, "null", 30);
     strncpy(client_info.password, "default", 30);
+    
+    
 
-    size_t page_name_len = (matches + 1)->rm_eo - (matches + 1)->rm_so;
-
-    //catch potential error if user inputs very long page name
-    //assuming that no page should have names beyond 4096 characters
-    if(page_name_len > uri_max_len) {
-        if(send_http_414_Request_URI_Too_Long(client_fd, uri_max_len) != 0) {
-            return -1;
-        }
-        return 1;
-    }
-
-    char page_name[page_name_len + 1];
-    snprintf(page_name, sizeof(char) * (page_name_len + 1), "%s", buffer + (matches + 1)->rm_so);
-
-    char* file_name = url_decode(page_name);
+    char* file_name = url_decode(uri);
     char file_ext[32];
 
     const char* file_ext_ptr = get_file_extension(file_name);
@@ -60,7 +48,6 @@ int http_get_routine(int client_fd, char* buffer, regmatch_t* matches, int uri_m
     else {
         snprintf(file_ext, sizeof(char) * 32, "%s", file_ext_ptr);
     }
-
 
     struct file_info_struct file_info;
     char status = get_file_info(db_path, file_name, &file_info);
@@ -96,7 +83,7 @@ int http_get_routine(int client_fd, char* buffer, regmatch_t* matches, int uri_m
 
 
     regex_t regex;
-
+    regmatch_t matches[2];
     regcomp(&regex, "Cookie: sessionId=([^ ]+)([\r\n|\r|\n]|$)", REG_EXTENDED);
     if(regexec(&regex, buffer, 2, matches, 0) != 0) {
         //There is no Cookie in the request

@@ -1,4 +1,5 @@
 #include "http_server_header.h"
+#include "external_http_NAS.h"
 #include <regex.h>
 #include <string.h>
 #include <strings.h>
@@ -8,6 +9,8 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <unistd.h>
+
+
 
 /**
  * @brief Function for handling all NAS requests.
@@ -34,8 +37,13 @@
  * 3 if uri for NAS was too long, 4 if unable to connect to NAS,
  * 5 if NAS sent an error
  */
-int http_NAS_routine(int client_fd, char* buffer, regmatch_t* NAS_matches, int session_id_length, struct sockaddr_in* NAS_add, char* db_path) {
-    
+int http_NAS_routine(struct request_struct2* request2) {
+    int client_fd = request2->client_fd;
+    char* buffer = request2->buffer;
+    regmatch_t* NAS_matches = request2->matches;
+    int session_id_length = request2->session_id_length;
+    struct sockaddr_in* NAS_add = request2->NAS_add;
+    char* db_path = request2->db_path;
     //stary sposób ale kopiowanie jest drogie
     char session_id[session_id_length + 1];
     snprintf(session_id, sizeof(char) * (session_id_length + 1), "%s", buffer + (NAS_matches + 3)->rm_so);

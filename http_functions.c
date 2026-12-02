@@ -763,4 +763,32 @@ int send_http_503_Service_Unavailable(int client_fd, char* error) {
 
 }
 
+/**
+ * @brief Send 505 HTTP Version Not Supported
+ * 
+ * @param client_fd socket descriptor - connection should be established before using this function.
+ * 
+ * @return 0 if execution was successful, -1 if error occured while sending.
+ */
+int send_http_505_HTTP_Version_Not_Supported(int client_fd) {
+    char date[50];
 
+    char response[250];
+    http_current_time(date);
+
+
+    snprintf(response, sizeof(char) * (250),
+            "HTTP/1.1 505 HTTP Version Not Supported\r\n"
+            "Date: %s\r\n"
+            "Content-Length: 0\r\n"
+            "Connection: close\r\n"
+            "\r\n", date);
+    
+
+    if(send_routine(client_fd, response) != 0) {
+        return -1;
+    }
+
+    return 0;
+
+}

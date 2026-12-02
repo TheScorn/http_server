@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -13,6 +11,65 @@
 #define HTTP_SERVER_VERSION_MAJOR 1
 #define HTTP_SERVER_VERISON_MINOR 11
 #define DB_PATH "/home/thescorn/science/mine/home_server/http_server/Database/http_server.db"
+
+#define VERBOSE_INIT_DEFAULT false
+#define VERBOSE_INPUT_DEFAULT false
+#define DEFAULT_PORT 54001
+#define PAGES "./pages"
+//zmieniamy bufor wejściowy na 100kB, to i tak jest aż nadto
+#define DEFAULT_BUFFER_SIZE 102400
+#define DB_HOST "localhost"
+#define DB_USER "http_server"
+#define DB_PASSWORD "passwd"
+#define DB "HTTP_SERVER_INFO"
+#define DEFAULT_SESSION_ID_LENGTH 24
+#define DEFAULT_SESSION_ID_LIFESPAN 30
+#define MAX_NUMBER_OF_PAGE_VAR 10
+#define DEFAULT_NAS_IP "127.0.0.1"
+#define DEFAULT_NAS_PORT 54004
+#define DEFAULT_URI_MAX_LEN 512
+
+/////////////////////////////////////////////////////////////////////////
+//external handle
+
+struct request_struct2 {
+    int client_fd;
+    char* buffer;
+    regmatch_t matches[4];
+    int session_id_length;
+    struct sockaddr_in* NAS_add;
+    char* db_path;
+};
+
+typedef int (*route_callback)(struct request_struct2*);
+
+typedef struct {
+    const char* regex;
+    route_callback callback;
+} callback_entry;
+
+int http_NAS_routine(struct request_struct2* request);
+
+extern callback_entry external_callbacks[];
+
+int handle_external(int client_fd, char* buffer, int session_id_length, struct sockaddr_in* NAS_add, char* db_path);
+
+/////////////////////////////////////////////////////////////////////////
+
+enum http_method_en {
+    GET, POST, HEAD, PUT, DELETE, CONNECT, OPTIONS, TRACE
+};
+
+enum http_version_en {
+    HTTP10, HTTP11, HTTP2, HTTP3
+};
+
+struct request_struct {
+    enum http_method_en http_method;
+    char uri_path[DEFAULT_URI_MAX_LEN];
+    enum http_version_en http_version;
+    char* session_id;
+};
 
 struct input_args_struct {
     bool verbose_init;
@@ -53,7 +110,7 @@ struct client_info_struct {
 };
 
 enum connection_type_en {
-    UNKNOWN, GET, LOGIN, LOGOUT, NAS
+    UNKNOWN_con, GET_con, LOGIN_con, LOGOUT_con, NAS_con
 };
 
 void *handle_client(void *arg);
@@ -142,17 +199,18 @@ int send_http_502_Bad_Gateway(int client_fd);
 
 int send_http_503_Service_Unavailable(int client_fd, char* error);
 
+int send_http_505_HTTP_Version_Not_Supported(int client_fd);
+
 //////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////
 //http request handlers
 
-int http_get_routine(int client_fd, char* buffer, regmatch_t* matches, int uri_max_len, char* db_path);
+int http_get_routine(int client_fd, char* buffer, char* uri, char* db_path);
 
 int http_logout_routine(int client_fd, char* buffer, char* db_path);
 
 int http_login_routine(int client_fd, char* buffer, int session_id_length, int session_id_lifespan, char* db_path);
 
-int http_NAS_routine(int client_fd, char* buffer, regmatch_t* NAS_matches, int session_id_length, struct sockaddr_in* NAS_add, char* db_path);
 /////////////////////////////////////////////////
 
 #ifdef __cplusplus
@@ -176,22 +234,6 @@ int drop_session(char* db_path, char* sesion_id);
 
 int last_occurence(char* str, char chr);
 
-#define VERBOSE_INIT_DEFAULT false
-#define VERBOSE_INPUT_DEFAULT false
-#define DEFAULT_PORT 54001
-#define PAGES "./pages"
-//zmieniamy bufor wejściowy na 100kB, to i tak jest aż nadto
-#define DEFAULT_BUFFER_SIZE 102400
-#define DB_HOST "localhost"
-#define DB_USER "http_server"
-#define DB_PASSWORD "passwd"
-#define DB "HTTP_SERVER_INFO"
-#define DEFAULT_SESSION_ID_LENGTH 24
-#define DEFAULT_SESSION_ID_LIFESPAN 30
-#define MAX_NUMBER_OF_PAGE_VAR 10
-#define DEFAULT_NAS_IP "127.0.0.1"
-#define DEFAULT_NAS_PORT 54004
-#define DEFAULT_URI_MAX_LEN 512
-#define URI_MAX_LEN_LIMIT 4096
+
 
 #endif

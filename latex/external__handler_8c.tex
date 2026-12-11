@@ -1,0 +1,71 @@
+\doxysection{external\+\_\+handler.\+c File Reference}
+\hypertarget{external__handler_8c}{}\label{external__handler_8c}\index{external\_handler.c@{external\_handler.c}}
+{\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include "{}external\+\_\+http\+\_\+\+NAS.\+h"{}}\newline
+{\ttfamily \#include $<$regex.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for external\+\_\+handler.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{external__handler_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{external__handler_8c_a3f779c16e53e3b5ebcd003be9a4e6ad6}{handle\+\_\+external}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, int session\+\_\+id\+\_\+length, struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}NAS\+\_\+add, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+\begin{DoxyCompactList}\small\item\em external function handler \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+callback\+\_\+entry \mbox{\hyperlink{external__handler_8c_a8d2d015dd01c292d71a81e4ff39bbcc1}{external\+\_\+callbacks}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{external__handler_8c_a3f779c16e53e3b5ebcd003be9a4e6ad6}\label{external__handler_8c_a3f779c16e53e3b5ebcd003be9a4e6ad6} 
+\index{external\_handler.c@{external\_handler.c}!handle\_external@{handle\_external}}
+\index{handle\_external@{handle\_external}!external\_handler.c@{external\_handler.c}}
+\doxysubsubsection{\texorpdfstring{handle\_external()}{handle\_external()}}
+{\footnotesize\ttfamily int handle\+\_\+external (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{int}]{session\+\_\+id\+\_\+length,  }\item[{struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+add,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+external function handler 
+
+Function is used as an entry point for external handlers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function. Function closes client\+\_\+fd socket after execution.\\
+\hline
+{\em buffer} & pointer to null-\/terminated string where request is stored.\\
+\hline
+{\em session\+\_\+id\+\_\+len} & int describing length of session tokens.\\
+\hline
+{\em NAS\+\_\+add} & struct sockaddr\+\_\+in where the address of NAS server is stored.\\
+\hline
+{\em db\+\_\+path} & pointer to null-\/terminated string describing path to database.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if one of the callback functions executed successfully, -\/1 if no matches were found. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{external__handler_8c_a8d2d015dd01c292d71a81e4ff39bbcc1}\label{external__handler_8c_a8d2d015dd01c292d71a81e4ff39bbcc1} 
+\index{external\_handler.c@{external\_handler.c}!external\_callbacks@{external\_callbacks}}
+\index{external\_callbacks@{external\_callbacks}!external\_handler.c@{external\_handler.c}}
+\doxysubsubsection{\texorpdfstring{external\_callbacks}{external\_callbacks}}
+{\footnotesize\ttfamily callback\+\_\+entry external\+\_\+callbacks\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \{\textcolor{stringliteral}{"{}\string^POST[[:space:]]/NAS/(LIST|GET|PUT|DEL|MKDIR)/([\string^\ ]*)[[:space:]]+HTTP/1.1.*\(\backslash\)r\(\backslash\)nCookie:\ sessionId=([\string^\ ]+)*([\(\backslash\)r\(\backslash\)n|\(\backslash\)r|\(\backslash\)n]|\$)"{}},\ \mbox{\hyperlink{http__NAS_8c_a9ffe9d1903c6a39375e21d67c85fd11e}{http\_NAS\_routine}}\}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

@@ -7,6 +7,8 @@
 {\ttfamily \#include $<$sys/stat.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
 Include dependency graph for http\+\_\+functions.\+c\+:
 \nopagebreak
 \begin{figure}[H]
@@ -18,6 +20,8 @@ Include dependency graph for http\+\_\+functions.\+c\+:
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
+int \mbox{\hyperlink{http__functions_8c_aeb2b4cfb2f4beb243c4c58a3363d3449}{http\+\_\+recv}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}buffer, int buffer\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Function for recieving requests. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{http__functions_8c_a4056c7832b5fc6b14ad65160dcc246a9}{send\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}message)
 \begin{DoxyCompactList}\small\item\em Sending routine. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{http__functions_8c_a9261de26267a1500a38a39e78188c77a}{http\+\_\+current\+\_\+time}} (char \texorpdfstring{$\ast$}{*}date)
@@ -44,10 +48,14 @@ int \mbox{\hyperlink{http__functions_8c_a0159ffff7a3c9fb5024fe4a04fbaeb8f}{send\
 \begin{DoxyCompactList}\small\item\em Send 414 Uri Too Long. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{http__functions_8c_af9aeaf46f43b4d5435d699231c5eca3c}{send\+\_\+http\+\_\+500\+\_\+\+Internal\+\_\+\+Server\+\_\+\+Error}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
 \begin{DoxyCompactList}\small\item\em Send Internal Server Error message. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a58423afd5b9c67cc9640af8cd5936661}{send\+\_\+http\+\_\+501\+\_\+\+Not\+\_\+\+Implemented}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
+\begin{DoxyCompactList}\small\item\em Send Not Implemented message. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f}{send\+\_\+http\+\_\+502\+\_\+\+Bad\+\_\+\+Gateway}} (int client\+\_\+fd)
 \begin{DoxyCompactList}\small\item\em Send 502 Bad Gateway. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{http__functions_8c_a6cf98d88a1cd721eee88490172516269}{send\+\_\+http\+\_\+503\+\_\+\+Service\+\_\+\+Unavailable}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}error)
-\begin{DoxyCompactList}\small\item\em Send 503 Service Unavailable. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Send 503 Service Unavailable. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{http__functions_8c_a7064d7d1b84783e32e89c2c542e961a5}{send\+\_\+http\+\_\+505\+\_\+\+HTTP\+\_\+\+Version\+\_\+\+Not\+\_\+\+Supported}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Send 505 HTTP Version Not Supported. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Function Documentation}
@@ -70,6 +78,28 @@ Function produces HTTP formated GMT date and time.
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 0 if execution successful 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_aeb2b4cfb2f4beb243c4c58a3363d3449}\label{http__functions_8c_aeb2b4cfb2f4beb243c4c58a3363d3449} 
+\index{http\_functions.c@{http\_functions.c}!http\_recv@{http\_recv}}
+\index{http\_recv@{http\_recv}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{http\_recv()}{http\_recv()}}
+{\footnotesize\ttfamily int http\+\_\+recv (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{int}]{buffer\+\_\+size }\end{DoxyParamCaption})}
+
+
+
+Function for recieving requests. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em buffer} & char double pointer to where requests shall be stored\\
+\hline
+{\em buffer\+\_\+size} & number of bytes in the buffer.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution successful, -\/1 if error occured in recvs, -\/2 if error occured in sends, -\/3, -\/4, -\/5 for errors in convert. 
 \end{DoxyReturn}
 \Hypertarget{http__functions_8c_a72c0a5e0609b2026d45ef0322c3ad083}\label{http__functions_8c_a72c0a5e0609b2026d45ef0322c3ad083} 
 \index{http\_functions.c@{http\_functions.c}!send\_http\_200\_OK@{send\_http\_200\_OK}}
@@ -289,6 +319,26 @@ Send Internal Server Error message.
 \begin{DoxyReturn}{Returns}
 0 if execution was successful, -\/1 if error occured while sending. 
 \end{DoxyReturn}
+\Hypertarget{http__functions_8c_a58423afd5b9c67cc9640af8cd5936661}\label{http__functions_8c_a58423afd5b9c67cc9640af8cd5936661} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_501\_Not\_Implemented@{send\_http\_501\_Not\_Implemented}}
+\index{send\_http\_501\_Not\_Implemented@{send\_http\_501\_Not\_Implemented}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_501\_Not\_Implemented()}{send\_http\_501\_Not\_Implemented()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+501\+\_\+\+Not\+\_\+\+Implemented (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{error }\end{DoxyParamCaption})}
+
+
+
+Send Not Implemented message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
+\hline
+{\em error} & pointer to null-\/terminated error message. If this is a NULL-\/pointer, the response has no content body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
 \Hypertarget{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f}\label{http__functions_8c_a5eb73ae0bdf120606983b94162c43c7f} 
 \index{http\_functions.c@{http\_functions.c}!send\_http\_502\_Bad\_Gateway@{send\_http\_502\_Bad\_Gateway}}
 \index{send\_http\_502\_Bad\_Gateway@{send\_http\_502\_Bad\_Gateway}!http\_functions.c@{http\_functions.c}}
@@ -322,6 +372,24 @@ Send 503 Service Unavailable.
 {\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
 \hline
 {\em error} & pointer to null terminated string that describes error that caused 503 response. If error is a NULL-\/pointer the 503 message will have no body.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if execution was successful, -\/1 if error occured while sending. 
+\end{DoxyReturn}
+\Hypertarget{http__functions_8c_a7064d7d1b84783e32e89c2c542e961a5}\label{http__functions_8c_a7064d7d1b84783e32e89c2c542e961a5} 
+\index{http\_functions.c@{http\_functions.c}!send\_http\_505\_HTTP\_Version\_Not\_Supported@{send\_http\_505\_HTTP\_Version\_Not\_Supported}}
+\index{send\_http\_505\_HTTP\_Version\_Not\_Supported@{send\_http\_505\_HTTP\_Version\_Not\_Supported}!http\_functions.c@{http\_functions.c}}
+\doxysubsubsection{\texorpdfstring{send\_http\_505\_HTTP\_Version\_Not\_Supported()}{send\_http\_505\_HTTP\_Version\_Not\_Supported()}}
+{\footnotesize\ttfamily int send\+\_\+http\+\_\+505\+\_\+\+HTTP\+\_\+\+Version\+\_\+\+Not\+\_\+\+Supported (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})}
+
+
+
+Send 505 HTTP Version Not Supported. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & socket descriptor -\/ connection should be established before using this function.\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}

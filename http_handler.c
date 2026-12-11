@@ -58,14 +58,7 @@ void *handle_client(void *arg) {
         close(client_fd);
         return NULL;
     }
-    //odebranie wiad
-    //ssize_t bytes_received = recv(client_fd, buffer, buffer_size, 0);
-    //czy cokolwiek odebrane
-    //if(bytes_received == 0) {
-    //    free(buffer);
-    //    close(client_fd);
-    //    return NULL;
-    //}
+    
     
     //nowe podejście do parsowania wiadomości
     //parsujemy ją po kolei

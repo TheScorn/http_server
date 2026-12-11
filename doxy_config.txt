@@ -1006,7 +1006,8 @@ EXCLUDE                = ./sqlite3.c \
                         ./Test \
                         ./build \
                         ./README.md \
-                        ./base64.c
+                        ./base64.c \
+                        ./header_parser.c
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded

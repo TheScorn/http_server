@@ -6,8 +6,7 @@
 {\ttfamily \#include "{}sqlite3.\+h"{}}\newline
 {\ttfamily \#include $<$time.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
-Include dependency graph for db\+\_\+interface.\+c\+:
-\nopagebreak
+Include dependency graph for db\+\_\+interface.\+c\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -58,7 +57,7 @@ Function establishes connection to database. Finds user with given login, compar
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-0 if authentication correct, -\/1 if no database found, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if no user found, -\/5 if execution failed, -\/6 if password incorrect. 
+0 if authentication correct, -\/1 if no database found, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if no user found, -\/5 if execution failed, -\/6 if password incorrect, -\/7 for timeout error. 
 \end{DoxyReturn}
 \Hypertarget{db__interface_8c_a163bef507086698e2141d60d1e46077e}\label{db__interface_8c_a163bef507086698e2141d60d1e46077e} 
 \index{db\_interface.c@{db\_interface.c}!authorize@{authorize}}
@@ -179,7 +178,7 @@ Function saves generated token with corresponding username
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-0 if execution successful, -\/1 if database could not be opened, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if execution failed. 
+0 if execution successful, -\/1 if database could not be opened, -\/2 if prepare failed, -\/3 if bind failed, -\/4 if execution failed, -\/5 if timeout failed. 
 \end{DoxyReturn}
 \Hypertarget{db__interface_8c_a39860c47e5b43c2beca653f106b0a966}\label{db__interface_8c_a39860c47e5b43c2beca653f106b0a966} 
 \index{db\_interface.c@{db\_interface.c}!test\_con@{test\_con}}

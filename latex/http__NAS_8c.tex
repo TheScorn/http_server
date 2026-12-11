@@ -1,6 +1,7 @@
 \doxysection{http\+\_\+\+NAS.\+c File Reference}
 \hypertarget{http__NAS_8c}{}\label{http__NAS_8c}\index{http\_NAS.c@{http\_NAS.c}}
 {\ttfamily \#include "{}http\+\_\+server\+\_\+header.\+h"{}}\newline
+{\ttfamily \#include "{}external\+\_\+http\+\_\+\+NAS.\+h"{}}\newline
 {\ttfamily \#include $<$regex.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
 {\ttfamily \#include $<$strings.\+h$>$}\newline
@@ -21,16 +22,16 @@ Include dependency graph for http\+\_\+\+NAS.\+c\+:
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-int \mbox{\hyperlink{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274}{http\+\_\+\+NAS\+\_\+routine}} (int client\+\_\+fd, char \texorpdfstring{$\ast$}{*}buffer, regmatch\+\_\+t \texorpdfstring{$\ast$}{*}NAS\+\_\+matches, int session\+\_\+id\+\_\+length, struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}NAS\+\_\+add, char \texorpdfstring{$\ast$}{*}db\+\_\+path)
+int \mbox{\hyperlink{http__NAS_8c_a9ffe9d1903c6a39375e21d67c85fd11e}{http\+\_\+\+NAS\+\_\+routine}} (struct request\+\_\+struct2 \texorpdfstring{$\ast$}{*}request2)
 \begin{DoxyCompactList}\small\item\em Function for handling all NAS requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Function Documentation}
-\Hypertarget{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274}\label{http__NAS_8c_ad00f93aa3b2c77c8f6f1f71f4a3f7274} 
+\Hypertarget{http__NAS_8c_a9ffe9d1903c6a39375e21d67c85fd11e}\label{http__NAS_8c_a9ffe9d1903c6a39375e21d67c85fd11e} 
 \index{http\_NAS.c@{http\_NAS.c}!http\_NAS\_routine@{http\_NAS\_routine}}
 \index{http\_NAS\_routine@{http\_NAS\_routine}!http\_NAS.c@{http\_NAS.c}}
 \doxysubsubsection{\texorpdfstring{http\_NAS\_routine()}{http\_NAS\_routine()}}
-{\footnotesize\ttfamily int http\+\_\+\+NAS\+\_\+routine (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd,  }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer,  }\item[{regmatch\+\_\+t \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+matches,  }\item[{int}]{session\+\_\+id\+\_\+length,  }\item[{struct sockaddr\+\_\+in \texorpdfstring{$\ast$}{*}}]{NAS\+\_\+add,  }\item[{char \texorpdfstring{$\ast$}{*}}]{db\+\_\+path }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily int http\+\_\+\+NAS\+\_\+routine (\begin{DoxyParamCaption}\item[{struct request\+\_\+struct2 \texorpdfstring{$\ast$}{*}}]{request2 }\end{DoxyParamCaption})}
 
 
 

@@ -28,6 +28,7 @@
 #define DEFAULT_NAS_IP "127.0.0.1"
 #define DEFAULT_NAS_PORT 54004
 #define DEFAULT_URI_MAX_LEN 512
+#define DEFAULT_FROM_EMAIL_LEN 80
 
 /////////////////////////////////////////////////////////////////////////
 //external handle
@@ -65,10 +66,15 @@ enum http_version_en {
 };
 
 struct request_struct {
+    bool connection_keep_alive;
+    bool expect_continue;
     enum http_method_en http_method;
     char uri_path[DEFAULT_URI_MAX_LEN];
+    char from_email[DEFAULT_FROM_EMAIL_LEN];
     enum http_version_en http_version;
+    size_t content_length;
     char* session_id;
+    char* message_body;
 };
 
 struct input_args_struct {

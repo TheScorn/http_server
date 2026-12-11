@@ -11,7 +11,7 @@ Repository for http server
 * sqlite C connector and sqlite for manual db setup or modifications
 * googletest library for running tests
 
-### Intallation
+### Installation
 
 * To clone the repository enter
 ```
@@ -38,3 +38,10 @@ To access more information about flags enter
 ```
 {path to http_server.out} -h
 ```
+
+### Next on the list
+
+* Actually Handling Connection: keep-alive
+* Thread pool
+* Compression
+* 

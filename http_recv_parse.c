@@ -6,10 +6,10 @@
 #include <errno.h>
 
 int http_method(char** parse_pointer, struct request_struct* request);
+int http_parse_headers(char** parse_pointer, struct request_struct* request);
 
-int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len) {
+int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd) {
     //bufor jest tworzony tutaj, by móc wprowadzać modyfikacje wewnątrz tej funkcji
-    *buffer = (char*)malloc(DEFAULT_BUFFER_SIZE);
     request->connection_keep_alive = false;
     request->content_length = 0; //jeśli nie będzie nagłówka to ustawiamy bezpieczne 0
     request->expect_continue = false;
@@ -29,7 +29,6 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
     while(seeking_headers_end) {
         ssize_t n = recv(client_fd, *buffer + total_bytes_recvd, buffer_size - total_bytes_recvd, 0);
         if(n <= 0) {
-            free(*buffer);
             return -1;
         }
 
@@ -45,7 +44,6 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
         }
         else if(headers_end == NULL && total_bytes_recvd == buffer_size) {
             //jeśli nie znaleziono końca a już mamy pełny bufor to wyrzucamy 1
-            free(*buffer);
             return -1; //zwracamy 1 gdy nagłówki nie zmieściły się w podstawowym buforze
         }
     }
@@ -67,7 +65,6 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
     //HTTP URI
     char* uri_end = strchr(parse_pointer, ' ');
     if(uri_end == NULL) {
-        free(*buffer);
         if(send_http_400_Bad_Request(client_fd, NULL) != 0) {
             fprintf(stderr, "Error occured in 400 send.\n");
             return 1;
@@ -75,7 +72,6 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
         return -3; // zwracamy -3 gdy nie znaleziono końca URI
     }
     else if(uri_end - parse_pointer > uri_max_len) {
-        free(*buffer);
         if(send_http_414_Request_URI_Too_Long(client_fd, uri_max_len) != 0) {
             fprintf(stderr, "Error occured in 414 send.\n");
             return 1;
@@ -105,8 +101,7 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
         parse_pointer += 8;
     }
     else {
-        free(*buffer);
-        if(send_http_400_Bad_Request(client_fd, NULL) != 0) {
+        if(send_http_400_Bad_Request(client_fd, "Server could not recognize HTTP version.") != 0) {
             fprintf(stderr, "Error occured in 400 send.\n");
             return 1;
         }
@@ -115,13 +110,32 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
 
 
     //HTTP Headers
+    status = http_parse_headers(&parse_pointer, request);
+    
+    if(status == -1) {
+        if(send_http_400_Bad_Request(client_fd, "Server could not parse headers successfully") != 0) {
+            fprintf(stderr, "Error occured in 400 send after parsing headers.\n");
+            return 1;
+        }
+        return -6;
+    }
 
+    //Żeby dobrze oddać sens streamowania do NAS tutaj trzeba przerwać
+    //odbieranie body zostawiamy innym funkcjom. Trzeba jednak zachować bufor
+    //bo może w nim być początek body
+    //Wypada też policzyć ile bajtów body przyjęliśmy i to oddać żeby wiedzieć na później
+    //mamy total_bytes_recvd
+    //mamy content_len (być może ustawiony na zero)
+    //być może mamy chunked
 
+    //headers_end - buffer odda nam długość nagłówków
+    //bytes_recv - długość nagłówków da nam ilość bajtów, które przyjęliśmy już z body
+    *body_bytes_recvd = total_bytes_recvd - (headers_end + 4 - *buffer);
 
-
+    return 0;
 }
 
-
+/*
 int http_recv(int client_fd, char **buffer, int buffer_size) {
 
     //odbieramy część.
@@ -244,7 +258,7 @@ int http_recv(int client_fd, char **buffer, int buffer_size) {
     }
 
 }
-
+*/
 
 /**
  * @brief Method for distinguishing http method
@@ -314,7 +328,7 @@ int http_method(char** parse_pointer, struct request_struct* request) {
  * 
  * @return 0 if execution successful, -1 if request was malformed in headers field, 
  */
-int http_header_single(char** parse_pointer, struct request_struct* request) {
+int http_header_single(char** parse_pointer, struct request_struct* request, bool* Host_appeared) {
     if(strncasecmp(*parse_pointer, "Accept: ", 8) == 0) {
         //TODO
         //Accept header
@@ -500,9 +514,15 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         }
         *mail_end = '\0';
         sprintf(request->from_email, "%s", *parse_pointer);
+        *parse_pointer = mail_end + 2;
         return 0;
     }
     else if(strncasecmp(*parse_pointer, "Host: ", 6) == 0) {
+        if(*Host_appeared) {
+            //jeśli już był wcześniej ten nagłówek
+            return -1;
+        }
+        *Host_appeared = true;
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -593,7 +613,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         return 0;
     }
     else if(strncasecmp(*parse_pointer, "Range: ", 7) == 0) {
-        //TODO można sprawdzać czy host się zgadza
+        //TODO Range do wysyłania części plików z NAS byłby spoko
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -629,7 +649,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         return 0;
     }
     else if(strncasecmp(*parse_pointer, "Transfer-Encoding: ", 19) == 0) {
-        //TODO można sprawdzać czy host się zgadza
+        //TODO sprawdzanie czy czasem nie jest chunked może być potrzebne
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -665,7 +685,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         return 0;
     }
     else if(strncasecmp(*parse_pointer, "Via: ", 5) == 0) {
-        //TODO można sprawdzać czy host się zgadza
+        //TODO
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -674,7 +694,8 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         return 0;
     }
     else if(strncasecmp(*parse_pointer, "Warning: ", 9) == 0) {
-        //TODO można sprawdzać czy host się zgadza
+        //Deprecated, nie powinien być używany
+        //ignorujemy
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -683,6 +704,27 @@ int http_header_single(char** parse_pointer, struct request_struct* request) {
         return 0;
     }
     else {
-        return -2;
+        return -1;
     }
+}
+
+int http_parse_headers(char** parse_pointer, struct request_struct* request) {
+    bool Host_appeared = false;
+
+    //parse_pointer powinien wskazywać na początek nagłówków lub 
+    //na kolejny zestaw znaków \r\n
+    char status;
+
+    while(true) {
+        if(**parse_pointer == '\r' && *(*parse_pointer + 1) == '\n') {
+            break; //kończymy parsowanie headerów
+        }
+
+        status = http_header_single(parse_pointer, request, &Host_appeared);
+        if(status == -1) {
+            return -1;
+        }
+    }
+    return 0;
+
 }

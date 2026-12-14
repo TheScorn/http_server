@@ -65,17 +65,7 @@ enum http_version_en {
     HTTP10, HTTP11, HTTP2, HTTP3
 };
 
-struct request_struct {
-    bool connection_keep_alive;
-    bool expect_continue;
-    enum http_method_en http_method;
-    char uri_path[DEFAULT_URI_MAX_LEN];
-    char from_email[DEFAULT_FROM_EMAIL_LEN];
-    enum http_version_en http_version;
-    size_t content_length;
-    char* session_id;
-    char* message_body;
-};
+
 
 struct input_args_struct {
     bool verbose_init;
@@ -148,6 +138,18 @@ int test_NAS_connection(struct sockaddr_in* NAS_add);
 extern "C" {
 #endif
 
+struct request_struct {
+    bool connection_keep_alive;
+    bool expect_continue;
+    enum http_method_en http_method;
+    char uri_path[DEFAULT_URI_MAX_LEN];
+    char from_email[DEFAULT_FROM_EMAIL_LEN];
+    enum http_version_en http_version;
+    size_t content_length;
+    char* session_id;
+    char* message_body;
+};
+
 //////////////////////////////////////////////////////////////////////
 //Simple functionalities
 
@@ -217,6 +219,7 @@ int http_logout_routine(int client_fd, char* buffer, char* db_path);
 
 int http_login_routine(int client_fd, char* buffer, int session_id_length, int session_id_lifespan, char* db_path);
 
+int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd);
 /////////////////////////////////////////////////
 
 #ifdef __cplusplus

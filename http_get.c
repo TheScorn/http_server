@@ -29,16 +29,16 @@
  * 4 if user had insufficient rights to access requested resource
  * 
  */
-int http_get_routine(int client_fd, char* buffer, char* uri, char* db_path) {
+int http_get_routine(int client_fd, char* buffer, struct request_struct* request, char* db_path) {
     struct client_info_struct client_info;
     client_info.logged_in = false;
     client_info.elevated = 0;
     strncpy(client_info.name, "null", 30);
     strncpy(client_info.password, "default", 30);
     
-    
+    //można sprawdzić
 
-    char* file_name = url_decode(uri);
+    char* file_name = url_decode(request->uri_path);
     char file_ext[32];
 
     const char* file_ext_ptr = get_file_extension(file_name);

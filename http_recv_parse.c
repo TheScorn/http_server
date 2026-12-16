@@ -7,13 +7,37 @@
 
 int http_method(char** parse_pointer, struct request_struct* request);
 int http_parse_headers(char** parse_pointer, struct request_struct* request);
+int skip_spaces(char** parse_pointer);
+int trim_spaces(char* message);
 
-int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd) {
+/**
+ * @brief Function for processing request method and headers
+ * 
+ * @param client_fd socket descriptor. Connection should be established on the socket before using this function.
+ * 
+ * @param request pointer to request_struct where information about the request should be stored.
+ * 
+ * @param buffer_size size of the buffer defined by the server.
+ * 
+ * @param uri_max_len maximum length of uri accepted by the server.
+ * 
+ * @param body_bytes_recvd pointer to size_t variable where number of recieved body bytes is stored.
+ * If the body is empty this will be set to 0.
+ * 
+ * @param headers_end double char pointer to the last char of the message before the body.
+ * 
+ * @return 0 if execution was successful and the fields in request were set, -1 if a send or recv error occured,
+ * -2 if an unknown http method was found, -3 if message ended on uri, -4 if uri was too long, -5 an unknown http version stamp was found,
+ * -6 if an unknown header was found.
+ */
+int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd, char** headers_end) {
     //bufor jest tworzony tutaj, by móc wprowadzać modyfikacje wewnątrz tej funkcji
     request->connection_keep_alive = false;
     request->content_length = 0; //jeśli nie będzie nagłówka to ustawiamy bezpieczne 0
     request->expect_continue = false;
+    request->multipart_flags = 0;
     char status;
+    
     //odbieramy w pętli i sprawdzamy czy przyszła już część z \r\n
     //tak samo jak w http_recv
     //gdy odbierzemy to, zaczynamy parsować wiadomość
@@ -21,7 +45,7 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
     //sprawdzamy po kolei wszystkie nagłówki
 
     size_t total_bytes_recvd = 0;
-    char* headers_end;
+    
     bool seeking_headers_end = true;
 
     char* parse_pointer = *buffer;
@@ -35,14 +59,14 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
         total_bytes_recvd += n;
         
 
-        headers_end = strstr(*buffer, "\r\n\r\n");
+        *headers_end = strstr(*buffer, "\r\n\r\n");
 
         
         
-        if(headers_end != NULL) {
+        if(*headers_end != NULL) {
             seeking_headers_end = false;
         }
-        else if(headers_end == NULL && total_bytes_recvd == buffer_size) {
+        else if(*headers_end == NULL && total_bytes_recvd == buffer_size) {
             //jeśli nie znaleziono końca a już mamy pełny bufor to wyrzucamy 1
             return -1; //zwracamy 1 gdy nagłówki nie zmieściły się w podstawowym buforze
         }
@@ -130,8 +154,8 @@ int http_recv_parse(int client_fd, char** buffer, struct request_struct* request
 
     //headers_end - buffer odda nam długość nagłówków
     //bytes_recv - długość nagłówków da nam ilość bajtów, które przyjęliśmy już z body
-    *body_bytes_recvd = total_bytes_recvd - (headers_end + 4 - *buffer);
-
+    *body_bytes_recvd = total_bytes_recvd - (*headers_end + 4 - *buffer);
+    *headers_end += 3;
     return 0;
 }
 
@@ -329,10 +353,8 @@ int http_method(char** parse_pointer, struct request_struct* request) {
  * @return 0 if execution successful, -1 if request was malformed in headers field, 
  */
 int http_header_single(char** parse_pointer, struct request_struct* request, bool* Host_appeared) {
-    if(strncasecmp(*parse_pointer, "Accept: ", 8) == 0) {
-        //TODO
-        //Accept header
-        //i tak trzeba znaleźć kolejny header
+    if(strncasecmp(*parse_pointer, "Accept:", 7) == 0) {
+        //Ignore this header
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -340,7 +362,57 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Accept-Charset: ", 16) == 0) {
+    else if(strncasecmp(*parse_pointer, "Host:", 5) == 0) {
+        if(*Host_appeared) {
+            //jeśli już był wcześniej ten nagłówek
+            return -1;
+        }
+        
+        *parse_pointer += 5;
+
+        //Nowe podejście
+        //Nie wiemy czy stoimy na pierwszym znaku czy nie
+        skip_spaces(parse_pointer);
+
+        //teraz stoimy na pewno
+        //Hosta kopiujemy ale póki co nie będzie raczej obsługiwany
+        char* host_end = strstr(*parse_pointer, "\r\n");
+        if(host_end == NULL) {
+            return -1;
+        }
+        else if(host_end - *parse_pointer >= DEFAULT_HOST_LEN) {
+            return -1;
+        }
+        *host_end = '\0';
+        sprintf(request->host, "%s", *parse_pointer);
+        trim_spaces(request->host); //remove possible spaces at the back
+
+        *Host_appeared = true;
+
+        *parse_pointer = host_end + 2;
+
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Cookie:", 7) == 0) {
+        //poniewać cisteczka można wykorzystać do różnych rzeczy
+        //tutaj przepisujemy całość
+        //czy zgadza się nazwa tokenu i jej zawartośc sprawdzamy dopiero gdy zgadzać się będzie metoda i ścieżka
+        *parse_pointer += 7;
+        skip_spaces(parse_pointer);
+        char* cookie_end = strstr(*parse_pointer, "\r\n");
+        if(cookie_end == NULL) {
+            return -1;
+        }
+        if(cookie_end - *parse_pointer >= DEFAULT_COOKIE_LEN) {
+            return -1;
+        }
+        *cookie_end = '\0';
+        sprintf(request->cookie, "%s", *parse_pointer);
+        trim_spaces(request->cookie);
+        *parse_pointer = cookie_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Accept-Charset:", 15) == 0) {
         //TODO
         //Accept-Charset
         //header jest deprecated, nie powinno się go używać
@@ -352,7 +424,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Accept-Encoding: ", 17) == 0) {
+    else if(strncasecmp(*parse_pointer, "Accept-Encoding:", 16) == 0) {
         //TODO
         //Accept-Encoding
         //header opisuje jakie rodzaje kompresji obsługuje klient
@@ -365,7 +437,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Accept-Language: ", 17) == 0) {
+    else if(strncasecmp(*parse_pointer, "Accept-Language:", 16) == 0) {
         //TODO
         //Accept-Language
         //header opisuje preferencje językowe
@@ -377,7 +449,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Authorization: ", 15) == 0) {
+    else if(strncasecmp(*parse_pointer, "Authorization:", 14) == 0) {
         //TODO
         //Authorization
         //póki co nie obsługujemy innych schematów autoryzacji
@@ -389,7 +461,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Cache-Control: ", 15) == 0) {
+    else if(strncasecmp(*parse_pointer, "Cache-Control:", 14) == 0) {
         //TODO
         //Cache-Control
         //Można obsługiwać w tą stronę
@@ -401,23 +473,29 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Connection: ", 12) == 0) {
-        *parse_pointer += 12;
+    else if(strncasecmp(*parse_pointer, "Connection:", 11) == 0) {
+        *parse_pointer += 11;
+        skip_spaces(parse_pointer);
+
         if(strncasecmp(*parse_pointer, "close", 5) == 0) {
             request->connection_keep_alive = false;
-            *parse_pointer += 7;
+            *parse_pointer += 5;
+            skip_spaces(parse_pointer);
+            *parse_pointer += 2;
             return 0;
         }
         else if(strncasecmp(*parse_pointer, "keep-alive", 10) == 0) {
             request->connection_keep_alive = true;
-            *parse_pointer += 12;
+            *parse_pointer += 10;
+            skip_spaces(parse_pointer);
+            *parse_pointer += 2;
             return 0;
         }
         else {
             return -1;
         }
     }
-    else if(strncasecmp(*parse_pointer, "Content-Encoding: ", 18) == 0) {
+    else if(strncasecmp(*parse_pointer, "Content-Encoding:", 17) == 0) {
         //TODO
         //Wprowadzenie dekodowania i wysyłania jak można kodować
         //Sprawdzanie czy argumenty są poprawne
@@ -428,7 +506,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Content-Language: ", 18) == 0) {
+    else if(strncasecmp(*parse_pointer, "Content-Language:", 17) == 0) {
         //TODO
         //Wprowadzenie dekodowania i wysyłania jak można kodować
         //Sprawdzanie czy argumenty są poprawne
@@ -439,13 +517,15 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Content-Length: ", 16) == 0) {
-        *parse_pointer += 16;
-        char* number_end = strchr(*parse_pointer, '\r');
+    else if(strncasecmp(*parse_pointer, "Content-Length:", 15) == 0) {
+        *parse_pointer += 15;
+        skip_spaces(parse_pointer);
+        char* number_end = strstr(*parse_pointer, "\r\n"); //znajdujemy koniec
         if(number_end == NULL) {
             return -1;
         }
-        *number_end = '\0';
+        *number_end = '\0'; //wstawiamy ogranicznik
+        trim_spaces(*parse_pointer); //ustawimy lepszy bez kończących spacji
 
         char* end;
 
@@ -463,7 +543,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = number_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Content-Location: ", 18) == 0) {
+    else if(strncasecmp(*parse_pointer, "Content-Location:", 17) == 0) {
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
             return -1;
@@ -471,7 +551,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Content-MD5: ", 13) == 0) {
+    else if(strncasecmp(*parse_pointer, "Content-MD5:", 12) == 0) {
         //Można to obsługiwać ale podobno już jest wycofane
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -480,17 +560,119 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Content-Type: ", 14) == 0) {
-        //Można to obsługiwać
-        //Nie wiem jak serwer miałby na to reagować
-        char* header_end = strstr(*parse_pointer, "\r\n");
+    else if(strncasecmp(*parse_pointer, "Content-Type:", 13) == 0) {
+        //powinniśmy sprawdzać jako pierwszy czy typ jest multipart/*
+        //TODO
+        //on pojawia się najczęściej i jest inaczej obsługiwany
+        *parse_pointer += 13;
+        skip_spaces(parse_pointer);
+        //sprawdzamy czy typ jest multipart
+        //jeśli nie to kopiujemy zawartość
+        //(obsługą danych typów zajmie się być może inna funkcja)
+        //jeśli tak to ustawiamy flagę
+        if(strncasecmp(*parse_pointer, "multipart/", 10) == 0) { //obsługa typów multipart
+            //flaga na bicie 0 odpowiada ogólnemu znalezieniu tego typu contentu
+            request->multipart_flags |= (1<<0);
+
+            *parse_pointer += 10;
+            //robimy resztę porównań
+            if(strncasecmp(*parse_pointer, "form-data", 9) == 0) {
+                request->multipart_flags |= (1<<1); //2 bit mówi o form-data
+                *parse_pointer += 9;
+            }
+            else if(strncasecmp(*parse_pointer, "byteranges", 10) == 0) {
+                request->multipart_flags |= (1<<2); //3bit mówi o byteranges
+                *parse_pointer += 10;
+            }
+            else if(strncasecmp(*parse_pointer, "mixed", 5) == 0) {
+                request->multipart_flags |= (1<<3);
+                *parse_pointer += 5;
+            }
+            else if(strncasecmp(*parse_pointer, "alternative", 11) == 0) {
+                request->multipart_flags |= (1<<4);
+                *parse_pointer += 11;
+            }
+            else if(strncasecmp(*parse_pointer, "related", 7) == 7) {
+                request->multipart_flags |= (1<<5);
+                *parse_pointer += 7;
+            }
+            else {
+                return -1;
+            }
+
+            skip_spaces(parse_pointer);
+            //w przypadku tego typu spodziewamy się znaleźć boundary gdzieś w tej linijce
+            //inne pomijamy
+            //wprowadzamy oganicznik
+            char* header_end = strstr(*parse_pointer, "\r\n");
+            if(header_end == NULL) {
+                return -1;
+            }
+            *header_end = '\0';
+
+            //szukamy w tym rzędzie boundary
+            char* boundary = strstr(*parse_pointer, "boundary");
+            if(boundary == NULL) {
+                return -1; //jeśli nie ma to żądanie jest niepoprawne
+            }
+            *parse_pointer = boundary + 8;
+
+            skip_spaces(parse_pointer);
+            //tu powinniśmy być na =
+            if(**parse_pointer != '=') {
+                return -1;
+            }
+            if(*(*parse_pointer + 1) == '\0') { //musimy sprawdzić czy po = jest coś przed \0
+                return -1;
+            }
+            *parse_pointer++; //dzięki temu to na pewno działa
+            skip_spaces(parse_pointer); //jeśli tam była spacja to możemy znowu być na \0
+            if(*(*parse_pointer + 1) == '\0') { //musimy sprawdzić czy po = jest coś przed \0
+                return -1;
+            }
+            //tutaj teraz jesteśmy w miejscu gdzie się zaczyna boundary i wiemy że jest przynajmniej jeden znak
+
+            boundary = *parse_pointer;
+            
+            while(true) { //parse jest na pierwszym miejscu bez spacji i nie ma tu \0
+                *parse_pointer++;
+                if(**parse_pointer == ' ' || **parse_pointer == '\t' || **parse_pointer == ';') {
+                    **parse_pointer = '\0';
+                    break;
+                }
+                else if(**parse_pointer == '\0') {
+                    break;
+                }
+
+            }
+
+            if(strlen(boundary) > 71) {
+                return -1; //za długie boundary
+            }
+
+            sprintf(request->boundary, "%s", boundary);
+
+            *parse_pointer = header_end + 2;
+            return 0;
+        }
+        
+        //inne typy
+        char* header_end = strstr(*parse_pointer,"\r\n");
         if(header_end == NULL) {
             return -1;
         }
+        if(header_end - *parse_pointer >= DEFUALT_CONTENT_TYPE_LEN) {
+            return -1;
+        }
+        *header_end = '\0';
+
+        sprintf(request->content_type, "%s", *parse_pointer);
+        trim_spaces(request->content_type);
         *parse_pointer = header_end + 2;
-        return 0;
+
     }
-    else if(strncasecmp(*parse_pointer, "Date: ", 6) == 0) {
+    else if(strncasecmp(*parse_pointer, "Date:", 5) == 0) { //TODO
+        //TODO
         //Można pobawić się w sprawdzanie daty i zmienianie jej w timestamp
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -499,30 +681,39 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Expect: 100-continue\r\n", 22) == 0) {
-        //Można to obsługiwać ale podobno już jest wycofane
+    else if(strncasecmp(*parse_pointer, "Expect:", 7) == 0) {
+        *parse_pointer += 7;
+        skip_spaces(parse_pointer);
+        if(strncasecmp(*parse_pointer, "100-continue", 12) != 0) {
+            return -1;
+        }
         request->expect_continue = true;
-        *parse_pointer += 22;
+        *parse_pointer += 12;
+        skip_spaces(parse_pointer);
+        if(!(**parse_pointer == '\r' || *(*parse_pointer + 1) == '\n')) {
+            return -1;
+        }
+        *parse_pointer += 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "From: ", 6) == 0) {
+    else if(strncasecmp(*parse_pointer, "From:", 5) == 0) {
         //po headerze jest mail, który teoretycznie prowadzi do użytkownika
-        *parse_pointer += 6;
-        char* mail_end = strchr(*parse_pointer, '\r');
+        *parse_pointer += 5;
+        skip_spaces(parse_pointer);
+        char* mail_end = strstr(*parse_pointer, "\r\n");
         if(mail_end == NULL) {
+            return -1;
+        }
+        if(mail_end - *parse_pointer >= DEFAULT_FROM_EMAIL_LEN) {
             return -1;
         }
         *mail_end = '\0';
         sprintf(request->from_email, "%s", *parse_pointer);
+        trim_spaces(request->from_email);
         *parse_pointer = mail_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Host: ", 6) == 0) {
-        if(*Host_appeared) {
-            //jeśli już był wcześniej ten nagłówek
-            return -1;
-        }
-        *Host_appeared = true;
+    else if(strncasecmp(*parse_pointer, "If-Match:", 9) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -531,7 +722,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "If-Match: ", 10) == 0) {
+    else if(strncasecmp(*parse_pointer, "If-Modified-Since:", 18) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -540,7 +731,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "If-Modified-Since: ", 19) == 0) {
+    else if(strncasecmp(*parse_pointer, "If-None-Match:", 14) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -549,7 +740,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "If-None-Match: ", 15) == 0) {
+    else if(strncasecmp(*parse_pointer, "If-Range:", 9) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -558,7 +749,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "If-Range: ", 10) == 0) {
+    else if(strncasecmp(*parse_pointer, "If-Unmodified-Since:", 20) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -567,7 +758,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "If-Unmodified-Since: ", 21) == 0) {
+    else if(strncasecmp(*parse_pointer, "Last-Modified:", 14) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -576,7 +767,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Last-Modified: ", 15) == 0) {
+    else if(strncasecmp(*parse_pointer, "Max-Forwards:", 13) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -585,7 +776,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Max-Forwards: ", 14) == 0) {
+    else if(strncasecmp(*parse_pointer, "Pragma:", 7) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -594,7 +785,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Pragma: ", 8) == 0) {
+    else if(strncasecmp(*parse_pointer, "Proxy-Authorization:", 20) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -603,16 +794,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Proxy-Authorization: ", 21) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Range: ", 7) == 0) {
+    else if(strncasecmp(*parse_pointer, "Range:", 6) == 0) {
         //TODO Range do wysyłania części plików z NAS byłby spoko
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -621,7 +803,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Referer: ", 9) == 0) {
+    else if(strncasecmp(*parse_pointer, "Referer:", 8) == 0) {
         //TODO można sprawdzać czy host się zgadza
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -630,61 +812,7 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "TE: ", 4) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Trailer: ", 9) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Transfer-Encoding: ", 19) == 0) {
-        //TODO sprawdzanie czy czasem nie jest chunked może być potrzebne
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Upgrade: ", 9) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "User-Agent: ", 12) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Vary: ", 6) == 0) {
-        //TODO można sprawdzać czy host się zgadza
-        char* header_end = strstr(*parse_pointer, "\r\n");
-        if(header_end == NULL) {
-            return -1;
-        }
-        *parse_pointer = header_end + 2;
-        return 0;
-    }
-    else if(strncasecmp(*parse_pointer, "Via: ", 5) == 0) {
+    else if(strncasecmp(*parse_pointer, "TE:", 3) == 0) {
         //TODO
         char* header_end = strstr(*parse_pointer, "\r\n");
         if(header_end == NULL) {
@@ -693,7 +821,61 @@ int http_header_single(char** parse_pointer, struct request_struct* request, boo
         *parse_pointer = header_end + 2;
         return 0;
     }
-    else if(strncasecmp(*parse_pointer, "Warning: ", 9) == 0) {
+    else if(strncasecmp(*parse_pointer, "Trailer:", 8) == 0) {
+        //TODO
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Transfer-Encoding:", 18) == 0) {
+        //TODO sprawdzanie czy czasem nie jest chunked może być potrzebne
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Upgrade:", 8) == 0) {
+        //TODO można sprawdzać czy host się zgadza
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "User-Agent:", 11) == 0) {
+        //TODO można sprawdzać czy host się zgadza
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Vary:", 5) == 0) {
+        //TODO można sprawdzać czy host się zgadza
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Via:", 4) == 0) {
+        //TODO
+        char* header_end = strstr(*parse_pointer, "\r\n");
+        if(header_end == NULL) {
+            return -1;
+        }
+        *parse_pointer = header_end + 2;
+        return 0;
+    }
+    else if(strncasecmp(*parse_pointer, "Warning:", 8) == 0) {
         //Deprecated, nie powinien być używany
         //ignorujemy
         char* header_end = strstr(*parse_pointer, "\r\n");
@@ -727,4 +909,76 @@ int http_parse_headers(char** parse_pointer, struct request_struct* request) {
     }
     return 0;
 
+}
+
+/**
+ * @brief Function sets pointer to a next field that is not a space or tab.
+ * If parse pointer is already pointing to an address of a non-space char, the function does not modify it.
+ * 
+ * @param parse_pointer double char pointer to where potential skips need to happen.
+ */
+int skip_spaces(char** parse_pointer) {
+    if(*parse_pointer == NULL) {
+        return -1;
+    }
+    while(**parse_pointer == ' ' || **parse_pointer == '\t') {
+        (*parse_pointer)++;
+    }
+    return 0;
+}
+
+/**
+ * @brief Function for removing whitespaces from the back of a message
+ * 
+ * @param message char pointer to the message to be trimmed.
+ */
+int trim_spaces(char* message) {
+    // a \0
+    if(message == NULL) {
+        return -1;
+    }
+    size_t message_len = strlen(message);
+    char* message_end = message + message_len; //ustwiamy to na pozycji \0
+    //cofamy się póki pozwala na to długość wiadomości i po cofnięciu zmieniamy pozycję message end jeśli ta
+    while(message_len > 0) {
+        //pozwala nam założyć że w wiadomości był jakiś znak poza \0
+        //w tym wypadku możemy przestawić wskaźnik
+        message_end--;
+        if(!(*message_end == ' ' || *message_end == '\t')) {
+            //jeśli znaleziony znak nie jest spacją i tabem to możemy ustawić poprzedni na \0
+            *(message_end + 1) = '\0';
+            return -1;
+        }
+        //jeśli był spacją to cofamy się dalej
+        message_len--;
+    }
+    *message_end = '\0';
+    return 0;
+}
+
+/**
+ * @brief Function for finding specific string in a string limited bo other char
+ * 
+ * @param haystack char pointer to message
+ * 
+ * @param needle char pointer to message that needs to be found
+ * 
+ * @param until char pointer to memory address that will be interpreted as a limit of oparation
+ */
+char* next_char_until(char* buffer, char needle, char* until) {
+    if(buffer == NULL || until == NULL) {
+        return NULL;
+    }
+    char* step = buffer;
+    while(true) {
+        
+        if(step == until) {
+            return NULL;
+        }
+        if(*step == needle) {
+            return step;
+        }
+        step++;
+
+    }
 }

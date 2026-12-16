@@ -27,9 +27,11 @@
 #define MAX_NUMBER_OF_PAGE_VAR 10
 #define DEFAULT_NAS_IP "127.0.0.1"
 #define DEFAULT_NAS_PORT 54004
-#define DEFAULT_URI_MAX_LEN 512
+#define DEFAULT_URI_MAX_LEN 128
 #define DEFAULT_FROM_EMAIL_LEN 80
-
+#define DEFUALT_CONTENT_TYPE_LEN 50
+#define DEFAULT_COOKIE_LEN 128
+#define DEFAULT_HOST_LEN 128
 /////////////////////////////////////////////////////////////////////////
 //external handle
 
@@ -141,9 +143,14 @@ extern "C" {
 struct request_struct {
     bool connection_keep_alive;
     bool expect_continue;
+    char multipart_flags;
     enum http_method_en http_method;
     char uri_path[DEFAULT_URI_MAX_LEN];
     char from_email[DEFAULT_FROM_EMAIL_LEN];
+    char content_type[DEFUALT_CONTENT_TYPE_LEN];
+    char cookie[DEFAULT_COOKIE_LEN];
+    char host[DEFAULT_HOST_LEN];
+    char boundary[71]; //maksymalna długość zakładana w normach
     enum http_version_en http_version;
     size_t content_length;
     char* session_id;
@@ -219,7 +226,7 @@ int http_logout_routine(int client_fd, char* buffer, char* db_path);
 
 int http_login_routine(int client_fd, char* buffer, int session_id_length, int session_id_lifespan, char* db_path);
 
-int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd);
+int http_recv_parse(int client_fd, char** buffer, struct request_struct* request, int buffer_size, int uri_max_len, size_t* body_bytes_recvd, char** headers_end);
 /////////////////////////////////////////////////
 
 #ifdef __cplusplus

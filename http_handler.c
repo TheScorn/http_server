@@ -62,19 +62,33 @@ void *handle_client(void *arg) {
     }
     
 
-    //do GET chcemy GET, uri, wersję
-    //ignorujemy ciało
-    if(request.http_method == GET) {
+    //ruleset for inner handlers
+
+    // -> get
+    //GET method
+    //any path
+    //version 1.0 or 1.1
+    //content-len is not important
+    //content-type is not important and ignored
+    //body is ignored
+    if(request.http_method == GET && (request.http_version == HTTP10 || request.http_version == HTTP11)) {
         http_get_routine(client_fd, buffer, request.uri_path, DB_PATH);
         close(client_fd);
         free(buffer);
         return NULL;
     }
     
+    // -> login
+    //POST method
+    // uri = /
+    //version 1.0 or 1.1
+    //Content-Type is multipart/form-data
+    //Content-Length is > 0
+    else if(request.http_method == POST && (request.http_version == HTTP10 || request.http_version == HTTP11) && request.multipart_flags == 3 && request.content_length > 0 && request.uri_path == "/") {
+         
+    }
 
-    //te póki co zostawiamy bez nowego trybu
-
-    //////////////////////sprawdzamy czy to typ 1
+    /*
     regex_t regex;
     regmatch_t matches[2];
 
@@ -104,7 +118,7 @@ void *handle_client(void *arg) {
     if(status_external == 0) {
         return NULL;
     }
-
+    */
     //sprawdzamy external
 
     //regcomp(&regex, "^POST[[:space:]]/NAS/(LIST|GET|PUT|DEL|MKDIR)/([^ ]*)[[:space:]]+HTTP/1.1.*\r\nCookie: sessionId=([^ ]+)*([\r\n|\r|\n]|$)", REG_EXTENDED);

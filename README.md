@@ -41,7 +41,10 @@ To access more information about flags enter
 
 ### Next on the list
 
+* New way of handling responses after parsing
 * Actually Handling Connection: keep-alive
 * Thread pool
 * Compression
-* 
+* Add required args to login
+* Add recieving body to login
+* Add parsing login body

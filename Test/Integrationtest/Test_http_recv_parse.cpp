@@ -255,3 +255,19 @@ TEST_F(HTTPRecvParseTest, MultipleSpacesAndTabs) {
     free(buffer);
 }
 
+TEST_F(HTTPRecvParseTest, MultipartFormData) {
+    char req[] = "GET /login_page.html HTTP/1.1\r\nHost:   127.0.0.1 \r\nContent-type:  multipart/form-data  \r\n\r\n";
+    struct request_struct request;
+    size_t body_bytes_recvd;
+    char* buffer = (char*)malloc(10400);
+    send_request(req);
+    char* headers_end;
+    char status = http_recv_parse(sockets[1], &buffer, &request, 10400, 512, &body_bytes_recvd, &headers_end);
+    ASSERT_EQ(status, 0);
+    ASSERT_EQ(request.http_method, 0);
+    ASSERT_EQ(request.http_version, 1);
+    ASSERT_STREQ(request.uri_path, "/login_page.html");
+    EXPECT_STREQ(request.content_type, "text/plain");
+    free(buffer);
+}
+
